@@ -35,14 +35,14 @@ em{font-style:italic}
 
 /* Type */
 section,footer{scroll-margin-top:var(--hdr)}
-.sec{padding:clamp(80px,11vw,150px) 0;border-top:1px solid var(--line)}
+.sec{padding:clamp(56px,7vw,96px) 0;border-top:1px solid var(--line)}
 .eyebrow{display:flex;gap:14px;align-items:baseline;font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
 .eyebrow i{font-style:normal;color:var(--ink)}
 h1,h2,h3.serif{font-family:var(--serif);font-weight:400}
-h2{font-size:clamp(44px,6.4vw,84px);line-height:1;letter-spacing:-.015em;margin:18px 0 22px}
+h2{font-size:clamp(40px,5.6vw,72px);line-height:1;letter-spacing:-.015em;margin:14px 0 16px}
 h2 em,h1 em{color:var(--soft)}
 .sub{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:58ch}
-.head{margin-bottom:clamp(40px,5vw,64px)}
+.head{margin-bottom:clamp(28px,3.5vw,44px)}
 .lede{font:400 clamp(28px,3.4vw,42px)/1.15 var(--serif);letter-spacing:-.005em;max-width:24ch}
 p+p{margin-top:14px}
 
@@ -55,12 +55,17 @@ p+p{margin-top:14px}
 .link{display:inline-flex;align-items:center;gap:8px;min-height:44px;background:none;border:0;color:var(--ink);font:500 15px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:0}
 
 /* Hero */
-.hero{padding:clamp(72px,12vw,170px) 0 clamp(56px,7vw,96px)}
-.hero h1{font-size:clamp(60px,11.5vw,156px);line-height:.92;letter-spacing:-.025em;margin:28px 0 36px}
+.hero{padding:clamp(48px,7vw,104px) 0 clamp(40px,5vw,72px)}
+.hgrid{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,80px);align-items:center}
+.hgrid:has(.portrait){grid-template-columns:1.35fr 1fr}
+.portrait{margin:0;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line);background:var(--tint)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:860px){.hgrid:has(.portrait){grid-template-columns:1fr}.portrait{max-width:360px}}
+.hero h1{font-size:clamp(40px,7.5vw,100px);line-height:.95;letter-spacing:-.02em;margin:22px 0 26px}
 .hero .role{font-size:clamp(19px,2vw,24px);line-height:1.4;max-width:34ch}
 .hero .msg{color:var(--soft);max-width:52ch;margin-top:16px;font-size:clamp(17px,1.5vw,19px)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
-.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);margin-top:clamp(64px,8vw,110px)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);margin-top:clamp(40px,5vw,72px)}
 .stat{padding:26px 20px 0 0}
 .stat b{display:block;font:400 clamp(40px,4.6vw,60px)/1 var(--serif);letter-spacing:-.02em}
 .stat span{display:block;color:var(--soft);font-size:14px;line-height:1.4;margin-top:10px;max-width:18ch}
@@ -152,6 +157,9 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 .tag{font-size:13px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--soft)}
 .dsec{margin-top:28px}
 .dsec h4{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:500}
+.evid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:12px}
+.evid figure{margin:0}.evid img{width:100%;height:auto;display:block;border:1px solid var(--line)}
+.evid figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 .dnav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 40px;border-top:1px solid var(--line)}
 @media (max-width:620px){dialog.case{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border:0}.dbody{padding:24px 20px 32px}.dtop{padding-left:20px}.dnav{padding:14px 20px}}
 
@@ -166,7 +174,7 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 .capsend{border-top:1px solid var(--line)}
 
 /* Tabs */
-.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:40px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:28px}
 .tabs button{min-height:44px;padding:0 22px;border:0;border-radius:999px;background:none;color:var(--soft);font:500 15px var(--sans);cursor:pointer;transition:background .25s,color .25s}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
 .stage>summary b::before{content:attr(data-n);display:inline-block;width:2.2em;font:400 15px var(--sans);color:var(--soft);vertical-align:.25em}
@@ -188,7 +196,7 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 .sp{margin-top:36px}
 
 /* Research */
-.rgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px);align-items:start;margin-bottom:56px}
+.rgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px);align-items:start;margin-bottom:40px}
 @media (max-width:860px){.rgrid{grid-template-columns:1fr}}
 .themes{display:grid;gap:0;border-top:1px solid var(--line)}
 .themes>div{padding:16px 0;border-bottom:1px solid var(--line)}
@@ -196,7 +204,7 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 .themes span{color:var(--soft);font-size:15px}
 .two-col{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 @media (max-width:620px){.two-col{grid-template-columns:1fr}}
-.plate{border:1px solid var(--line);padding:clamp(20px,3vw,36px);margin-bottom:48px}
+.plate{border:1px solid var(--line);padding:clamp(20px,3vw,36px);margin-bottom:36px}
 .plate h3{font:400 26px/1.2 var(--serif);margin-bottom:18px}
 .fig{height:clamp(260px,30vw,360px)}
 .fig svg{width:100%;height:100%;display:block;overflow:visible}
@@ -253,21 +261,22 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
 @media (max-width:620px){.pub{grid-template-columns:1fr}.pub .yr{font-size:22px}}
 
 /* Contact */
-.foot{background:var(--ink);color:var(--bg);padding:clamp(80px,11vw,150px) 0 48px}
+.foot{background:var(--ink);color:var(--bg);padding:clamp(56px,7vw,96px) 0 40px}
 .foot .eyebrow{color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 .foot .eyebrow i{color:var(--bg)}
 .foot .sub{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.ops{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));margin:48px 0 64px}
+.ops{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));margin:36px 0 48px}
 .ops div{padding:22px 20px 0 0}
 .ops strong{display:block;font:400 24px/1.2 var(--serif);margin-bottom:6px}
 .ops span{font-size:15px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
 @media (max-width:1000px){.ops{grid-template-columns:1fr 1fr}.ops div{padding-bottom:20px}}
 @media (max-width:520px){.ops{grid-template-columns:1fr}}
-.reach{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.reach{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1000px){.reach{grid-template-columns:1fr 1fr}}
 .reach span{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--bg) 60%,var(--ink));margin-bottom:6px}
 .reach a,.reach p{font:400 clamp(22px,2.2vw,28px)/1.25 var(--serif);word-break:break-word}
 @media (max-width:760px){.reach{grid-template-columns:1fr}}
-.colophon{margin-top:80px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.colophon{margin-top:56px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 
 /* Restrained entrance motion */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -290,11 +299,16 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
 <!-- Hero -->
 <section class="hero" id="top">
  <div class="wrap">
+  <div class="hgrid">
+  <div>
   <div class="eyebrow rv">Social scientist · London, United Kingdom</div>
   <h1 class="rv">Dr Misha<br><em>Teimouri</em></h1>
   <p class="role rv">Social scientist specialising in human behaviour, children’s digital wellbeing and online safety.</p>
   <p class="msg rv">I investigate complex problems, communicate what I find to the people who can use it, and learn new technologies to build practical solutions.</p>
-  <div class="cta rv"><a class="btn solid" href="#work">Explore work <span class="ar" aria-hidden="true">→</span></a><a class="btn" href="#library">Research library</a></div>
+  <div class="cta rv"><a class="btn solid" href="#work">Explore work <span class="ar" aria-hidden="true">→</span></a><a class="btn" href="#library">Research library</a><a class="btn" href="cv/Misha_Teimouri_Academic_CV.pdf" download>Download academic CV <span aria-hidden="true">↓</span></a></div>
+  </div>
+  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Dr Misha Teimouri" width="800" height="1000" onerror="this.closest('figure').remove()"></figure>
+  </div>
   <div class="stats rv" id="stats"></div>
  </div>
 </section>
@@ -461,6 +475,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
   <div class="lcount" id="lcount" aria-live="polite"></div>
   <ul class="pubs" id="pubs"></ul>
+  <div class="after"><button class="btn" id="morepubs" type="button" hidden></button></div>
  </div>
 </section>
 </main>
@@ -482,6 +497,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
    <div><span>Email</span><a href="mailto:misha.teimoury@gmail.com">misha.teimoury@gmail.com</a></div>
    <div><span>ORCID</span><a href="https://orcid.org/0000-0001-7669-6196">0000-0001-7669-6196</a></div>
    <div><span>Based in</span><p>London, United Kingdom</p></div>
+   <div><span>Academic CV</span><a href="cv/Misha_Teimouri_Academic_CV.pdf" download>Download (PDF)</a></div>
   </div>
   <div class="colophon">Dr Misha Teimouri · Social scientist</div>
  </div>
@@ -633,6 +649,7 @@ const openCase=id=>{
  const same=WORK.filter(x=>x.d===w.d&&x!==w);
  $('case-b').innerHTML=`<h3 id="case-t">${esc(w.t)}</h3><p class="ctx">${esc(w.ctx)}</p><span class="st ${w.st[0]}">${esc(w.st[1])}</span>
   <dl><dt>Problem</dt><dd>${esc(w.pr)}</dd><dt>My contribution</dt><dd>${w.me}</dd><dt>Output</dt><dd>${w.out}</dd></dl>
+  ${(w.ev||[]).length?`<div class="dsec"><h4>Visual evidence</h4><div class="evid">${w.ev.map(e=>`<figure><img src="${esc(e.src)}" alt="${esc(e.alt)}" loading="lazy"><figcaption>${esc(e.cap)}</figcaption></figure>`).join('')}</div></div>`:''}
   ${w.more?`<div class="dsec extra"><h4>Methods and detail</h4><div style="margin-top:10px">${w.more}</div></div>`:''}
   <div class="dsec"><h4>Capabilities shown</h4><div class="tags">${skillsFor(w.id).map(s=>`<span class="tag">${esc(s)}</span>`).join('')||'<span class="tag">None listed</span>'}</div></div>
   ${same.length?`<div class="dsec"><h4>More in ${esc(domName[w.d])}</h4><div class="tags">${same.map(x=>`<a class="tag" href="#${x.id}" style="color:var(--ink);text-decoration:none">${esc(shortT(x))}</a>`).join('')}</div></div>`:''}`;
@@ -687,7 +704,7 @@ const draw=()=>{
 new ResizeObserver(draw).observe(s);
 
 /* Research library */
-let kind='all';
+let kind='all',allPubs=false;
 const q=$('q'),sortSel=$('sort'),list=$('pubs');
 const opts=[['all','All',P.length],['j','Journal articles',count('j')],['p','Proceedings',count('p')],['b','Books',count('b')],['r','Preprints',count('r')],['c','Conference talks',count('c')]];
 $('chips').innerHTML=opts.map(([k,n,c])=>`<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k==='all'}">${esc(n)}<small>${c}</small></button>`).join('');
@@ -715,11 +732,14 @@ const render=()=>{
  const t=q.value.trim(),tl=t.toLowerCase();
  let rows=P.filter(p=>(kind==='all'||p.k===kind)&&(!tl||(p.t+' '+p.a+' '+p.v+' '+p.y+' '+T[p.k]).toLowerCase().includes(tl)));
  if(sortSel.value==='old')rows=rows.slice().reverse();
- list.innerHTML=rows.length?rows.map(p=>row(p,t)).join(''):'<li class="empty">No matches. Try a different word or category.</li>';
- $('lcount').textContent=`${rows.length} of ${P.length} items`;
+ const limited=kind==='all'&&!tl&&!allPubs&&rows.length>6,shown=limited?rows.slice(0,6):rows;
+ list.innerHTML=shown.length?shown.map(p=>row(p,t)).join(''):'<li class="empty">No matches. Try a different word or category.</li>';
+ $('lcount').textContent=limited?`Showing 6 of ${P.length} items`:`${rows.length} of ${P.length} items`;
+ const mb=$('morepubs');mb.hidden=!(kind==='all'&&!tl&&rows.length>6);mb.textContent=allPubs?'Show fewer publications':`Show all publications (${rows.length})`;
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;kind=b.dataset.k;document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===b));render()});
 q.addEventListener('input',render);sortSel.addEventListener('change',render);
+$('morepubs').addEventListener('click',()=>{allPubs=!allPubs;render();if(!allPubs)$('library').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 list.addEventListener('click',e=>{const b=e.target.closest('[data-abs]');if(!b)return;const pnl=$('abs-'+b.dataset.abs),open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);pnl.hidden=!open});
 render();
 
