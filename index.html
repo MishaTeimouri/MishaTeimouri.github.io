@@ -14,6 +14,7 @@
  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;--sans:Geist,system-ui,-apple-system,'Segoe UI',sans-serif}
 [data-theme=light]{color-scheme:light}[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{font:400 17px/1.62 var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -65,7 +66,8 @@ p+p{margin-top:14px}
 .hero .cred{font:400 clamp(21px,2.2vw,28px)/1.25 var(--serif);margin:-6px 0 26px}
 .hero .role{font-size:clamp(19px,2vw,24px);line-height:1.4;max-width:34ch}
 .hero .msg{color:var(--soft);max-width:52ch;margin-top:16px;font-size:clamp(17px,1.5vw,19px)}
-.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.hero .cta .btn{padding:0 20px}
 .stats{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);margin-top:clamp(40px,5vw,72px)}
 .stat{padding:26px 20px 0 0}
 .stat b{display:block;font:400 clamp(40px,4.6vw,60px)/1 var(--serif);letter-spacing:-.02em}
@@ -208,10 +210,6 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:620px){.two-col{grid-template-columns:1fr}}
 .plate{border:1px solid var(--line);padding:clamp(20px,3vw,36px);margin-bottom:36px}
 .plate h3{font:400 26px/1.2 var(--serif);margin-bottom:18px}
-.fig{height:clamp(260px,30vw,360px)}
-.fig svg{width:100%;height:100%;display:block;overflow:visible}
-.fig text{font:13px var(--sans);fill:var(--soft)}
-.fig .bl{fill:var(--ink)}
 .dot{opacity:0;animation:fade .6s ease forwards}
 @keyframes fade{to{opacity:1}}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px;color:var(--soft)}
@@ -361,8 +359,99 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
 
 .colophon{margin-top:56px;padding-top:24px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));font-size:14px;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
 
+/* Portrait */
+.portrait{background:none;aspect-ratio:auto;overflow:visible;position:relative;padding:0 0 18px 18px}
+.portrait::before{content:"";position:absolute;left:0;bottom:0;width:calc(100% - 18px);height:calc(100% - 18px);border:1px solid var(--line)}
+.pframe{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.pframe img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.04)}
+
+/* Featured publication */
+.book{background:var(--tint);padding:clamp(56px,7vw,104px) 0;border-top:1px solid var(--line)}
+.bgrid{display:grid;grid-template-columns:minmax(200px,340px) 1fr;gap:clamp(32px,6vw,96px);align-items:center}
+.cover{display:block;box-shadow:0 1px 2px rgba(0,0,0,.08),0 24px 48px -18px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.cover img{display:block;width:100%;height:auto}
+.cover:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(0,0,0,.08),0 34px 60px -20px rgba(0,0,0,.42)}
+.book h2{font-size:clamp(44px,5.4vw,76px);margin:16px 0 18px}
+.book h2 em{color:var(--ink)}
+.book h2 span{display:block;font-size:.46em;line-height:1.15;color:var(--soft);margin-top:10px}
+.bsig{font:400 clamp(21px,2vw,26px)/1.35 var(--serif);max-width:34ch}
+.bmeta{font-size:14px;color:var(--soft);margin-top:14px}
+.book .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media (max-width:760px){.bgrid{grid-template-columns:1fr}.cover{max-width:240px}}
+
+/* Pull quote */
+.pull{margin:0 0 clamp(16px,3vw,32px);padding:clamp(8px,2vw,24px) 0 clamp(32px,4vw,52px);max-width:30ch;font-size:16px}
+.pull p{font:400 clamp(32px,4.4vw,60px)/1.1 var(--serif);letter-spacing:-.012em}
+.pull footer{margin-top:22px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.pull{max-width:none}.pull p{max-width:26ch}
+
+#r-trajectory,#r-findings{grid-template-columns:1fr}
+#r-trajectory>h3,#r-findings>h3{padding-top:0}
+/* Key findings */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.fcard{padding:22px 24px 22px 0;border-right:1px solid var(--line);margin-right:24px}
+.fcard:last-child{border-right:0;margin-right:0}
+.fcard b{display:block;font:400 clamp(21px,1.8vw,24px)/1.18 var(--serif);margin-bottom:10px}
+.fcard p{font-size:15px;color:var(--soft)}
+@media (max-width:1000px){.fgrid{grid-template-columns:1fr 1fr}.fcard:nth-child(2){border-right:0;margin-right:0}.fcard:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:620px){.fgrid{grid-template-columns:1fr}.fcard{border-right:0;margin-right:0;padding-right:0}.fcard+.fcard{border-top:1px solid var(--line)}}
+
+/* Models and prototypes */
+.mgroup+.mgroup{margin-top:clamp(48px,6vw,80px)}
+.mlabel{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:baseline;padding-bottom:12px;margin-bottom:24px;border-bottom:1.5px solid var(--ink)}
+.mlabel.dashed{border-bottom-style:dashed}
+.mlabel span{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.mlabel small{font-size:14px;color:var(--soft)}
+.mgrid{display:grid;gap:clamp(24px,3vw,40px)}
+.mgrid.two{grid-template-columns:1.45fr 1fr;align-items:start}
+.mgrid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.mgrid.two,.mgrid.three{grid-template-columns:1fr 1fr}.fig.wide{grid-column:1/-1}}
+@media (max-width:620px){.mgrid.two,.mgrid.three{grid-template-columns:1fr}}
+.fig{margin:0;min-width:0}
+.fthumb{display:block;width:100%;padding:clamp(14px,2vw,24px);background:var(--bg);border:1px solid var(--line);color:var(--ink);cursor:zoom-in;transition:border-color .3s,box-shadow .3s}
+.fthumb:hover{border-color:var(--ink);box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.fthumb svg{display:block;width:100%;height:auto}
+.fthumb{height:auto;align-self:start}
+.fthumb.empty,.gthumb.empty{cursor:default;aspect-ratio:4/3;display:grid;place-items:center;border-style:dashed;color:var(--soft);font-size:14px;background:var(--tint)}
+.fig figcaption{padding-top:16px}
+.fig h4{font:400 clamp(22px,2vw,27px)/1.15 var(--serif);margin:10px 0 6px}
+.fig figcaption p{font-size:15px;color:var(--soft);max-width:48ch}
+svg .t{fill:currentColor}svg .s{fill:var(--soft)}svg .sf{font-family:var(--serif)}svg text{font-family:var(--sans)}
+svg .bx{fill:none;stroke:currentColor;stroke-width:1}svg .bx.strong{stroke-width:2}
+svg .ln{stroke:currentColor;stroke-width:1.2}svg .ah{fill:currentColor}svg .hl{stroke:var(--line)}
+svg .pill{fill:var(--bg);stroke:var(--line)}svg .bub{fill:none;stroke:var(--soft)}svg .bub.hi{stroke:currentColor;stroke-width:2}
+svg .bar{stroke:var(--line);stroke-width:5;stroke-linecap:round}svg .band{fill:var(--tint)}
+
+/* Gallery */
+.gcat+.gcat{margin-top:clamp(40px,5vw,64px)}
+.gcat h3{font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.gi{margin:0}
+.gthumb{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--tint);cursor:zoom-in;overflow:hidden}
+.gthumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.gthumb:hover img{filter:none;transform:scale(1.02)}
+.gi figcaption{padding-top:10px}
+.gi b{display:block;font:400 19px/1.25 var(--serif)}
+.gi span{font-size:13px;color:var(--soft)}
+
+/* Lightbox */
+.lb{width:min(1100px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;background:var(--bg);color:var(--ink);overflow:auto}
+.lb::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.lb .dtop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0 24px}
+.lbstage{padding:8px clamp(16px,4vw,48px) 0}
+.lbstage svg,.lbstage img{display:block;width:100%;height:auto;max-height:68dvh;object-fit:contain}
+.lbcap{padding:20px clamp(16px,4vw,48px) 4px;max-width:80ch}
+.lbcap h3{font:400 clamp(26px,3vw,36px)/1.1 var(--serif)}
+.lbmeta{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:8px 0 10px}
+.lbcap p:last-child{color:var(--soft)}
+.lb .dnav{display:flex;justify-content:space-between;padding:8px clamp(16px,4vw,48px) 20px}
+.acc.pro{border-top:0}
+
 /* Restrained entrance motion */
-.js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv{opacity:0;transform:translateY(12px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .stats.rv .stat{opacity:0;transition:opacity .9s ease}.js .stats.rv.in .stat{opacity:1}
+.stats .stat:nth-child(2){transition-delay:.08s!important}.stats .stat:nth-child(3){transition-delay:.16s!important}.stats .stat:nth-child(4){transition-delay:.24s!important}.stats .stat:nth-child(5){transition-delay:.32s!important}.stats .stat:nth-child(6){transition-delay:.4s!important}
+.fgrid .fcard:nth-child(2){transition-delay:.1s}.fgrid .fcard:nth-child(3){transition-delay:.2s}.fgrid .fcard:nth-child(4){transition-delay:.3s}
 .js .rv.in{opacity:1;transform:none}
 </style>
 </head>
@@ -373,7 +462,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  <div class="wrap">
   <a class="mark" href="#top">Misha Teimouri</a>
   <nav aria-label="Sections">
-   <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#journey">Expertise</a><a href="#research">Research</a><a href="#library">Library</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#research">Research</a><a href="#models">Models</a><a href="#work">Work</a><a href="#journey">Expertise</a><a href="#gallery" id="nav-gallery" hidden>Gallery</a><a href="#library">Library</a><a href="#contact">Contact</a>
   </nav>
  </div>
 </header>
@@ -384,14 +473,13 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  <div class="wrap">
   <div class="hgrid">
   <div>
-  <div class="eyebrow rv">Social scientist · London, United Kingdom</div>
+  <div class="eyebrow">Social scientist · London, United Kingdom</div>
   <h1 class="rv">Misha<br><em>Teimouri</em></h1>
-  <p class="cred rv">PhD in Mass Communication</p>
-  <p class="role rv">Social scientist specialising in human behaviour, children’s digital wellbeing and online safety.</p>
-  <p class="msg rv">I investigate complex problems, communicate what I find to the people who can use it, and learn new technologies to build practical solutions.</p>
-  <div class="cta rv"><a class="btn solid" href="#work">Explore work <span class="ar" aria-hidden="true">→</span></a><a class="btn" href="#library">Research library</a><a class="btn" href="cv/Misha_Teimouri_Academic_CV.pdf" download>Download academic CV <span aria-hidden="true">↓</span></a></div>
+  <p class="cred">PhD in Mass Communication</p>
+  <p class="role">Children’s digital wellbeing, online safety and responsible AI, grounded in social and behavioural research.</p>
+  <div class="cta"><a class="btn solid" href="#research">Explore research <span class="ar" aria-hidden="true">→</span></a><a class="btn" href="#library">Research library</a><a class="btn" href="cv/Misha_Teimouri_Academic_CV.pdf" download>Download academic CV <span aria-hidden="true">↓</span></a></div>
   </div>
-  <figure class="portrait rv"><img src="img/portrait.jpg" alt="Portrait of Misha Teimouri" width="800" height="1000" onerror="this.closest('figure').remove()"></figure>
+  <figure class="portrait rv"><div class="pframe"><img src="img/portrait.jpg" alt="Portrait of Misha Teimouri" width="800" height="1000" onerror="this.closest('figure').remove()"></div></figure>
   </div>
   <div class="stats rv" id="stats"></div>
  </div>
@@ -404,7 +492,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
    <h2>About</h2>
    <p class="lede">I study children’s safety and wellbeing in evolving digital ecosystems.</p>
   </div>
-  <div class="body rv">
+  <div class="body">
    <p>My background spans social science, communication, education and applied technology, connecting an understanding of human behaviour with practical innovation.</p>
    <details class="more-toggle">
     <summary><span class="o">Read more</span><span class="c">Show less</span></summary>
@@ -414,122 +502,16 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  </div>
 </section>
 
-<!-- Work -->
-<section class="sec" id="work">
- <div class="wrap">
-  <div class="head rv">
-   <h2>Selected Work</h2>
-   <p class="sub">Choose a domain to see its projects, or explore the six featured cases.</p>
-  </div>
-  <div class="doms rv" id="doms"></div>
-  <div class="showing" id="showing" aria-live="polite"></div>
-  <div class="grid" id="grid"></div>
-  <div class="after">
-   <button class="btn" id="allbtn" type="button"></button>
-   <small class="note">Commercial and consultancy clients are not named, and confidential project details are left out.</small>
-  </div>
- </div>
-</section>
-
-<!-- Capabilities -->
-<section class="sec" id="capabilities">
- <div class="wrap">
-  <div class="head rv">
-   <h2>Capabilities</h2>
-   <p class="sub">Transferable capabilities, not rated. Each project shows the capabilities it evidences.</p>
-  </div>
-  <ul class="capl" id="caps"></ul>
- </div>
-</section>
-
-<!-- Journey -->
-<section class="sec" id="journey">
- <div class="wrap">
-  <div class="head rv">
-   <h2>Academic Expertise</h2>
-  </div>
-
-  <div class="rs rv">
-   <h3>An international and interdisciplinary perspective</h3>
-   <div class="rbody">
-    <p>My academic and professional career spans Iran, Malaysia, the United Arab Emirates and, most recently, the United Kingdom. Working across different academic, cultural and professional environments has shaped my approach to research, teaching and interdisciplinary collaboration.</p>
-    <p>My background in communication science encompasses empirical social research, cross-cultural measurement, higher education, postgraduate supervision, media and cultural studies, and applied communication. My professional experience in cultural and commercial environments has further broadened my understanding of how knowledge is communicated, interpreted and translated into practice.</p>
-    <p>This international perspective informs my current research into children’s digital wellbeing, online safety and responsible AI, particularly the ways in which cultural contexts, social environments and technological systems shape children’s digital experiences and vulnerabilities.</p>
-   </div>
-  </div>
-
-  <div class="rs rv">
-   <h3>Principal areas of expertise</h3>
-   <div class="rbody wide">
-    <div class="xp xp-main">
-     <div>
-      <h4>Child online safety and digital wellbeing</h4>
-      <p class="xlede">How children encounter online risks, how those risks are classified, and which family and individual factors protect children.</p>
-      <ul>
-       <li>Funded programme with 1,200 schoolchildren in eight schools; doctoral study of 420 matched child–parent pairs within it</li>
-       <li>Articles in <em>Child Indicators Research</em>, <em>Sexuality &amp; Culture</em> and the <em>International Journal of Mental Health and Addiction</em></li>
-       <li><em>DigiParenting</em> (2023), evidence-based guidance for parents</li>
-      </ul>
-     </div>
-     <div>
-      <h4>Social and behavioural research methodology</h4>
-      <p class="xlede">Survey design and measurement across cultures, structural equation modelling and mixed methods, applied in research with children and families.</p>
-      <ul>
-       <li>Adaptation and validation of a 39-item online-risk scale from EU Kids Online and the US Youth Internet Safety Surveys</li>
-       <li>EFA, CFA, CB-SEM and PLS-SEM in AMOS and SmartPLS; SPSS; interviews and thematic analysis in ATLAS.ti</li>
-       <li>Ministry and school approvals, parental consent and classroom administration across eight schools</li>
-      </ul>
-     </div>
-    </div>
-   </div>
-  </div>
-
-  <div class="rs rv">
-   <h3>Supporting expertise</h3>
-   <div class="rbody wide">
-    <div class="xp xp-sub">
-     <div>
-      <h4>Higher education and research supervision</h4>
-      <ul>
-       <li>Eleven semesters of university teaching, mostly postgraduate, 2016–2022</li>
-       <li>Research methods, advanced research methods, communication studies, international communication law and public relations management</li>
-       <li>Principal supervisor for 13 master’s theses and co-supervisor for 20; examiner for more than 16</li>
-       <li>Member of a departmental research council; reviewer for 12 international journals</li>
-      </ul>
-     </div>
-     <div>
-      <h4>Media, culture and communication</h4>
-      <ul>
-       <li>Postgraduate teaching in semiotics, mass media and popular culture</li>
-       <li>Professional practice in visual culture: artist interviews, portfolios and editorial content presenting artists’ work to international audiences</li>
-       <li>Strategic communication: a national campaign for domestic production and public relations for private-sector clients</li>
-       <li>Earlier journalism and editorial work</li>
-      </ul>
-     </div>
-     <div>
-      <h4>Computational research and responsible AI</h4>
-      <ul>
-       <li>A two-layer behavioural taxonomy of cyber-aggression and a feasibility study on English and Spanish corpora</li>
-       <li>Annotation reliability, evaluation thresholds fixed in advance and transparent reporting of negative results</li>
-       <li>Product ownership of AI-assisted systems: requirements, editable rules, permissions and human approval steps</li>
-      </ul>
-     </div>
-    </div>
-    <p class="fnote">Software development is carried out with AI coding assistance; this is not independent software engineering. Gallery work was professional practice, not academic research.</p>
-   </div>
-  </div>
-
-  <div class="rs rv">
-   <h3>Professional experience</h3>
-   <div class="rbody">
-    <dl class="mrows">
-     <dt>2024–2026</dt><dd><b>Operational manager, trading company, Dubai.</b> Branch operations, invoicing, VAT, corporate tax and freight coordination; product owner for internal AI-assisted operations software.</dd>
-     <dt>2015–2021</dt><dd><b>Communications and public relations, Tehran.</b> Campaign strategy, public relations structures and organisational learning content for private-sector clients.</dd>
-     <dt>Art gallery</dt><dd><b>Public relations and international communication</b> for a family art gallery.</dd>
-     <dt>1993–2011</dt><dd><b>Journalism and public relations</b> in Iran and Malaysia.</dd>
-     <dt>Training</dt><dd>OSINT Fundamentals, GACS Academy (2026); AMOS workshop, University of Malaya (2013); scientific writing and postgraduate research, UPM (2011); SPSS, UPM (2010); grounded theory, UPM (2009).</dd>
-    </dl>
-   </div>
+<!-- Featured publication -->
+<section class="book" id="book" aria-labelledby="book-t">
+ <div class="wrap bgrid">
+  <a class="cover rv" href="https://books.google.co.uk/books?vid=ISBN9789357339063" target="_blank" rel="noopener" aria-label="View DigiParenting on Google Books (opens in a new tab)"><img src="img/digiparenting-cover.jpg" alt="Cover of DigiParenting: Navigating Online Risks for Children by Misha Teimouri" loading="lazy"></a>
+  <div class="btext">
+   <div class="eyebrow">Featured publication</div>
+   <h2 id="book-t"><em>DigiParenting</em><span>Navigating Online Risks for Children</span></h2>
+   <p class="bsig">Research on children’s online risks and parental mediation, turned into practical guidance that parents can use.</p>
+   <p class="bmeta">Misha Teimouri · Writat, 2023 · ISBN 978-9357339063</p>
+   <div class="cta"><a class="btn solid" href="https://books.google.co.uk/books?vid=ISBN9789357339063" target="_blank" rel="noopener">View book <span aria-hidden="true">↗</span></a><a class="btn" href="#e-digiparenting">Book details</a></div>
   </div>
  </div>
 </section>
@@ -540,18 +522,22 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
   <div class="head rv">
    <h2>Research</h2>
   </div>
+  <blockquote class="pull rv" id="r-philosophy"><p>How can we protect children from online harms without sacrificing the opportunities that digital technologies offer for learning, exploration, participation and development?</p><footer>The question behind my research since 2011</footer></blockquote>
 
-  <div class="rs rv" id="r-philosophy">
-   <h3>Research philosophy and identity</h3>
+  <div class="rs">
+   <h3>Research statement</h3>
    <div class="rbody">
-    <p class="rq">How can we protect children from online harms without sacrificing the opportunities that digital technologies offer for learning, exploration, participation and development?</p>
-    <p>This question has guided my work since 2011. I study how children encounter online risks, how those risks can be classified into categories that are both theoretically grounded and empirically meaningful, and which individual, social and family factors protect children from them. Knowing what harm looks like, when it occurs and what reduces it is the foundation for prevention that does not simply mean taking children offline.</p>
-    <p>More recently I have carried these empirical foundations into computational research and responsible AI. I am exploring how a behavioural taxonomy of cyber-aggression, the dynamics of a conversation and the changing roles of those taking part could help to recognise harmful interactions early. The aim is to move beyond detecting offensive content after the event, towards anticipating when an exchange is escalating and responding in ways that suit its context.</p>
-    <p>Across this work I want to build an evidence-based understanding of children’s digital lives that can inform safer digital environments: environments that respect children’s agency and rights, and leave them room to thrive.</p>
+    <p>I study how children encounter online risks, how those risks can be classified, and which individual, social and family factors protect them. I now carry these empirical foundations into computational research and responsible AI.</p>
+    <details class="more-toggle">
+     <summary><span class="o">Read the full statement</span><span class="c">Show less</span></summary>
+     <p>Knowing what harm looks like, when it occurs and what reduces it is the foundation for prevention that does not simply mean taking children offline.</p>
+     <p>I am exploring how a behavioural taxonomy of cyber-aggression, the dynamics of a conversation and the changing roles of those taking part could help to recognise harmful interactions early: moving beyond detecting offensive content after the event, towards anticipating when an exchange is escalating and responding in ways that suit its context.</p>
+     <p>Across this work I want to build an evidence-based understanding of children’s digital lives that can inform safer digital environments: environments that respect children’s agency and rights, and leave them room to thrive.</p>
+    </details>
    </div>
   </div>
 
-  <div class="rs rv" id="r-trajectory">
+  <div class="rs" id="r-trajectory">
    <h3>Research evolution</h3>
    <div class="rbody wide">
     <div class="evo" role="list" aria-label="Five connected stages of the research, from understanding harm to preventing it">
@@ -578,22 +564,24 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
    </div>
   </div>
 
-  <div class="rs rv" id="r-areas">
-   <h3>Research areas</h3>
-   <div class="rbody">
-    <ul class="areas">
-     <li><strong>Children’s online risks and harms</strong><span>What children encounter online, how often, and with what consequences.</span></li>
-     <li><strong>Risk classification and cross-cultural measurement</strong><span>Categories and instruments that remain valid outside the countries where they were designed.</span></li>
-     <li><strong>Protective mechanisms and digital parenting</strong><span>The individual, social and family factors that reduce risk, including parental mediation.</span></li>
-     <li><strong>Cyber-aggression</strong><span>Behavioural taxonomies of aggressive acts and of the roles of those involved.</span></li>
-     <li><strong>Responsible AI for child online safety</strong><span>Detection and prevention that rest on reliable evidence and respect children’s rights.</span></li>
-    </ul>
+  <div class="rs" id="r-findings">
+   <h3>Key findings</h3>
+   <div class="rbody wide">
+    <div class="fgrid">
+     <div class="fcard rv"><b>Western risk measures did not transfer unchanged</b><p>Risks categorised in Europe and the US were less common among Malaysian children. Measures should be validated locally before countries are compared.</p></div>
+     <div class="fcard rv"><b>Family and children’s own judgement protect</b><p>Parental mediation, perceived severity of risk and self-efficacy were each associated with lower reported risk.</p></div>
+     <div class="fcard rv"><b>Digital skills widen exposure</b><p>Higher digital literacy was associated with higher reported risk, so safety education should grow alongside skills.</p></div>
+     <div class="fcard rv"><b>Legacy labels proved unreliable</b><p>Crowd labels for a cyberbullying corpus reached α ≈ .41 against a .70 threshold. Reliable annotation must come before any automated tool.</p></div>
+    </div>
+    <p class="fnote">Survey findings are cross-sectional associations, not causal effects. The computational result comes from an exploratory feasibility study.</p>
    </div>
   </div>
 
-  <div class="rs rv" id="r-projects">
-   <h3>Selected research projects and contributions</h3>
+  <div class="rs" id="r-record">
+   <h3>In detail</h3>
    <div class="rbody">
+    <details class="acc" id="r-projects"><summary><b>Research projects</b><span>The funded programme and doctoral study, parental mediation, CySerenity</span></summary>
+     <div class="in">
     <article class="rp">
      <h4>Benefits and Risks of the Internet among Malaysian Children and Adolescents</h4>
      <p class="rmeta">Universiti Putra Malaysia · Research University Grant Scheme · RM 100,000 · 2012–2015, with the doctoral study 2011–2015</p>
@@ -626,12 +614,10 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
      </dl>
      <span class="st dev">Exploratory · no validated model</span>
     </article>
-   </div>
-  </div>
-
-  <div class="rs rv" id="r-methods">
-   <h3>Methodological expertise</h3>
-   <div class="rbody">
+     </div>
+    </details>
+    <details class="acc" id="r-methods"><summary><b>Methods</b><span>Measurement, analysis, research with children, computational evaluation</span></summary>
+     <div class="in" style="max-width:none">
     <dl class="mrows">
      <dt>Design and measurement</dt><dd>Survey design, parallel child and parent questionnaires, multi-site stratified sampling, pilot studies, cross-cultural adaptation, reliability and validity testing.</dd>
      <dt>Quantitative analysis</dt><dd>EFA, CFA, CB-SEM and PLS-SEM, mediation and moderation, bootstrapping, regression, ANOVA. SPSS, AMOS, SmartPLS.</dd>
@@ -639,39 +625,8 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
      <dt>Research with children</dt><dd>Ministry and state education approvals, parental consent, school negotiation and in-class questionnaire administration.</dd>
      <dt>Computational evaluation</dt><dd>Annotation schemes and inter-annotator reliability (Krippendorff’s alpha), thresholds fixed in advance, author-level data splits, macro-F1 with bootstrap confidence intervals, linear and transformer baselines. Built in Python with AI coding assistance.</dd>
     </dl>
-   </div>
-  </div>
-
-  <div class="rs rv" id="r-findings">
-   <h3>Research findings and policy relevance</h3>
-   <div class="rbody">
-    <div class="finds">
-     <div class="fhead" aria-hidden="true"><span>What the research found</span><span>Why it matters</span></div>
-     <div class="frow"><p>When online-risk measures designed in Europe and the United States were adapted and validated for Malaysian children, the prevalence of risks differed from European and US findings.</p><p>Instruments should be validated locally before they are used to compare countries or to set protection priorities.</p></div>
-     <div class="frow"><p>Parental mediation, perceived severity of risk and self-efficacy were each associated with lower reported risk.</p><p>Protection works partly through family communication and children’s own judgement, which supports approaches that build both, alongside rules and filters.</p></div>
-     <div class="frow"><p>Higher digital literacy was associated with higher reported risk.</p><p>Digital skills widen exposure as well as opportunity, so safety education should develop alongside them rather than assume that skilled children are safe.</p></div>
-     <div class="frow"><p>The original crowd labels for the Formspring cyberbullying corpus reached a Krippendorff’s alpha of about 0.41, below the 0.70 threshold, and baseline classifiers reached macro-F1 of 0.577 and 0.576, below the 0.70 bar set in advance.</p><p>Automated safety tools trained on unreliable labels may misjudge harm. Reliable annotation and evaluation criteria fixed before testing should come before any deployment.</p></div>
-     <p class="fnote">The survey findings are cross-sectional associations, not causal effects. The computational results come from an exploratory feasibility study, not a validated model.</p>
-    </div>
-   </div>
-  </div>
-
-  <div class="rs rv" id="r-direction">
-   <h3>Current research direction</h3>
-   <div class="rbody">
-    <p>My current work moves from classifying harm towards anticipating and preventing it. The feasibility study showed that the methods run end to end on real data, and also why legacy labels cannot simply be reused. The next stage, proposed and subject to funding, has three parts.</p>
-    <ul class="next">
-     <li><strong>Reliable annotation.</strong> Re-annotating the corpora with trained annotators against the two-layer taxonomy, to reach the agreement threshold the existing labels missed.</li>
-     <li><strong>Escalation and roles.</strong> Analysing whole exchanges rather than single messages, to test whether shifts in participant roles and in the course of a conversation can signal that harm is escalating.</li>
-     <li><strong>Context-sensitive prevention.</strong> Designing and evaluating preventive responses with children, parents and schools, with children’s rights and privacy considered from the outset.</li>
-    </ul>
-    <p class="fnote">These steps are planned, not completed. No validated model or intervention is claimed.</p>
-   </div>
-  </div>
-
-  <div class="rs rv" id="r-record">
-   <h3>Academic record</h3>
-   <div class="rbody">
+     </div>
+    </details>
     <details class="acc"><summary><b>Education</b><span>PhD, MA and BA in communication</span></summary>
      <div class="in"><ul class="dl">
       <li><span class="d">2011–2015</span><span><b>PhD, Mass Communication</b>Universiti Putra Malaysia. Thesis: An integrated model to reduce online risks for children.</span></li>
@@ -687,6 +642,188 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  </div>
 </section>
 
+<!-- Models and prototypes -->
+<section class="sec" id="models">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Research Models and Prototypes</h2>
+   <p class="sub">Figures drawn from the published studies and the CySerenity preprint. Select a figure to enlarge it.</p>
+  </div>
+
+  <div class="mgroup">
+   <div class="mlabel solid"><span>Validated academic work</span><small>Peer-reviewed and examined</small></div>
+   <div class="mgrid two">
+    <figure class="fig wide" data-lb="figs" data-title="Integrated protection model" data-meta="Doctoral study 2015 · Sexuality &amp; Culture 2018" data-ctx="Simplified. Higher perceived severity, self-efficacy and parental mediation were associated with lower exposure to online risk; higher digital literacy with higher exposure. Mediation paths and coefficients are omitted.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Integrated protection model"><svg viewBox="0 0 720 420" style="aspect-ratio:720/420" role="img" aria-label="Integrated protection model: higher perceived severity, self-efficacy and parental mediation associated with lower exposure to online risk; higher digital literacy with higher exposure" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="360" y="22.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="360" dy="0">Parental mediation model · Protection motivation theory · Health belief model</tspan></text><line class="hl" x1="20" y1="44" x2="700" y2="44"/><rect class="bx" x="20" y="66" width="210" height="58"/><text class="t sf" x="125.0" y="82.5" font-size="19" text-anchor="middle" dominant-baseline="middle"><tspan x="125.0" dy="0">Perceived severity</tspan><tspan x="125.0" dy="25">of online risk</tspan></text><line class="ln" x1="230" y1="95" x2="478" y2="181.0" marker-end="url(#m1)"/><rect class="pill" x="319" y="126.0" width="72" height="24" rx="12"/><text class="t" x="355" y="138.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="355" dy="0">− lower</tspan></text><rect class="bx" x="20" y="144" width="210" height="58"/><text class="t sf" x="125.0" y="160.5" font-size="19" text-anchor="middle" dominant-baseline="middle"><tspan x="125.0" dy="0">Internet</tspan><tspan x="125.0" dy="25">self-efficacy</tspan></text><line class="ln" x1="230" y1="173" x2="478" y2="203.0" marker-end="url(#m1)"/><rect class="pill" x="319" y="176.0" width="72" height="24" rx="12"/><text class="t" x="355" y="188.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="355" dy="0">− lower</tspan></text><rect class="bx" x="20" y="222" width="210" height="58"/><text class="t sf" x="125.0" y="238.5" font-size="19" text-anchor="middle" dominant-baseline="middle"><tspan x="125.0" dy="0">Parental</tspan><tspan x="125.0" dy="25">mediation</tspan></text><line class="ln" x1="230" y1="251" x2="478" y2="225.0" marker-end="url(#m1)"/><rect class="pill" x="319" y="226.0" width="72" height="24" rx="12"/><text class="t" x="355" y="238.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="355" dy="0">− lower</tspan></text><rect class="bx" x="20" y="300" width="210" height="58"/><text class="t sf" x="125.0" y="316.5" font-size="19" text-anchor="middle" dominant-baseline="middle"><tspan x="125.0" dy="0">Digital</tspan><tspan x="125.0" dy="25">literacy</tspan></text><line class="ln" x1="230" y1="329" x2="478" y2="247.0" marker-end="url(#m1)"/><rect class="pill" x="319" y="276.0" width="72" height="24" rx="12"/><text class="t" x="355" y="288.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="355" dy="0">+ higher</tspan></text><rect class="bx strong" x="480" y="150" width="220" height="128"/><text class="t sf" x="590.0" y="198.0" font-size="25" text-anchor="middle" dominant-baseline="middle"><tspan x="590.0" dy="0">Children’s exposure</tspan><tspan x="590.0" dy="32">to online risk</tspan></text><text class="s" x="590" y="258.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="590" dy="0">39-item scale</tspan></text><line class="hl" x1="20" y1="388" x2="700" y2="388"/><text class="s" x="360" y="406.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="360" dy="0">420 matched child–parent pairs · SEM-PLS · cross-sectional associations</tspan></text></svg></button>
+     <figcaption><span class="st done">Published</span><h4>Integrated protection model</h4><p>Three theories combined into one model of what protects children online, tested with 420 matched child–parent pairs.</p></figcaption>
+    </figure>
+    <figure class="fig" data-lb="figs" data-title="Cross-cultural measurement of online risk" data-meta="Child Indicators Research 2016" data-ctx="Risk measures from EU Kids Online and the US Youth Internet Safety Surveys were adapted into a 39-item scale for Malaysian children aged 9 to 16 and tested for validity and reliability.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Cross-cultural measurement of online risk"><svg viewBox="0 0 760 310" style="aspect-ratio:760/310" role="img" aria-label="Cross-cultural measurement: European and US risk surveys adapted into a 39-item scale for Malaysian children and tested for validity" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><rect class="bx" x="10" y="40" width="190" height="74"/><text class="t" x="105.0" y="67.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="105.0" dy="0">EU Kids Online</tspan><tspan x="105.0" dy="20">Europe, 2006–09</tspan></text><rect class="bx" x="10" y="150" width="190" height="74"/><text class="t" x="105.0" y="177.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="105.0" dy="0">Youth Internet Safety</tspan><tspan x="105.0" dy="20">Surveys, US, 2000–10</tspan></text><line class="ln" x1="200" y1="77" x2="248" y2="122" marker-end="url(#m2)"/><line class="ln" x1="200" y1="187" x2="248" y2="142" marker-end="url(#m2)"/><rect class="bx" x="250" y="92" width="150" height="80"/><text class="t" x="325.0" y="114.0" font-size="14" text-anchor="middle" dominant-baseline="middle"><tspan x="325.0" dy="0">Adapted for</tspan><tspan x="325.0" dy="18">Malaysian children</tspan><tspan x="325.0" dy="18">aged 9 to 16</tspan></text><line class="ln" x1="400" y1="132" x2="438" y2="132" marker-end="url(#m2)"/><rect class="bx strong" x="440" y="92" width="130" height="80"/><text class="t sf" x="505.0" y="112.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="505.0" dy="0">39-item</tspan><tspan x="505.0" dy="20">online-risk</tspan><tspan x="505.0" dy="20">scale</tspan></text><line class="ln" x1="570" y1="132" x2="608" y2="132" marker-end="url(#m2)"/><rect class="bx" x="610" y="92" width="140" height="80"/><text class="t" x="680.0" y="114.0" font-size="14" text-anchor="middle" dominant-baseline="middle"><tspan x="680.0" dy="0">Validity and</tspan><tspan x="680.0" dy="18">reliability</tspan><tspan x="680.0" dy="18">testing</tspan></text><line class="hl" x1="10" y1="258" x2="750" y2="258"/><text class="t" x="10" y="286.0" font-size="14" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Finding: risks categorised in Europe and the US were less common among Malaysian children.</tspan></text></svg></button>
+     <figcaption><span class="st done">Published</span><h4>Cross-cultural measurement</h4><p>European and US risk surveys adapted and validated for an Asian context.</p></figcaption>
+    </figure>
+   </div>
+  </div>
+
+  <div class="mgroup">
+   <div class="mlabel dashed"><span>Exploratory and prototype work</span><small>Not validated; reported as feasibility or proposal</small></div>
+   <div class="mgrid three">
+    <figure class="fig" data-lb="figs" data-title="Two-layer behavioural taxonomy" data-meta="CySerenity research plan · Zenodo 2026" data-ctx="Each message is described by the type of aggressive behaviour, after Willard, and by each participant’s involvement, after the participant-role tradition associated with Salmivalli.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Two-layer behavioural taxonomy"><svg viewBox="0 0 720 350" style="aspect-ratio:720/350" role="img" aria-label="Two-layer behavioural taxonomy: each message in an exchange is annotated for the type of aggressive behaviour and for participant involvement" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="120" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="120" dy="0">An online exchange</tspan></text><rect class="bub" x="20" y="46" width="170" height="46" rx="16"/><line class="bar" x1="38" y1="64" x2="160" y2="64"/><line class="bar" x1="38" y1="76" x2="113.50000000000001" y2="76"/><rect class="bub hi" x="60" y="112" width="160" height="46" rx="16"/><line class="bar" x1="78" y1="130" x2="190" y2="130"/><line class="bar" x1="78" y1="142" x2="148.0" y2="142"/><rect class="bub" x="20" y="178" width="140" height="46" rx="16"/><line class="bar" x1="38" y1="196" x2="130" y2="196"/><line class="bar" x1="38" y1="208" x2="97.0" y2="208"/><rect class="bub" x="60" y="244" width="170" height="46" rx="16"/><line class="bar" x1="78" y1="262" x2="200" y2="262"/><line class="bar" x1="78" y1="274" x2="153.5" y2="274"/><line class="ln" x1="222" y1="135" x2="330" y2="92" marker-end="url(#m3)"/><line class="ln" x1="222" y1="135" x2="330" y2="238" marker-end="url(#m3)"/><rect class="bx strong" x="332" y="40" width="370" height="110"/><text class="t" x="517.0" y="95.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="517.0" dy="0"></tspan></text><text class="s" x="352" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Layer 1</tspan></text><text class="t sf" x="352" y="100.0" font-size="24" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Type of aggressive behaviour</tspan></text><text class="s" x="352" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">after Willard</tspan></text><rect class="bx strong" x="332" y="186" width="370" height="110"/><text class="t" x="517.0" y="241.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="517.0" dy="0"></tspan></text><text class="s" x="352" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Layer 2</tspan></text><text class="t sf" x="352" y="246.0" font-size="24" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Participant involvement</tspan></text><text class="s" x="352" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">after the participant-role tradition (Salmivalli)</tspan></text><text class="s" x="20" y="330.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="20" dy="0">Each message is annotated on both layers.</tspan></text></svg></button>
+     <figcaption><span class="st dev">Exploratory</span><h4>Behavioural taxonomy of cyber-aggression</h4><p>What the aggression is, and who is involved in which role.</p></figcaption>
+    </figure>
+    <figure class="fig" data-lb="figs" data-title="Text-classification feasibility workflow" data-meta="Reference code v2 · August 2026" data-ctx="An end-to-end pipeline on Formspring (English) and OffendES (Spanish), built in Python with AI coding assistance. Thresholds were fixed before testing; both were missed, and this is reported as a feasibility result.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Text-classification feasibility workflow"><svg viewBox="0 0 770 276" style="aspect-ratio:770/276" role="img" aria-label="Feasibility pipeline from two public corpora through annotation agreement checks, splits and models to macro-F1 evaluation; both thresholds were missed" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="10" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Formspring (English) and OffendES (Spanish)</tspan></text><rect class="bx" x="10" y="40" width="112" height="96"/><text class="t" x="66.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="66.0" dy="0">Two public</tspan><tspan x="66.0" dy="17">corpora</tspan><tspan x="66.0" dy="17">EN · ES</tspan></text><line class="ln" x1="122" y1="88" x2="136" y2="88" marker-end="url(#m4)"/><rect class="bx" x="136" y="40" width="112" height="96"/><text class="t" x="192.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="192.0" dy="0">Preparation</tspan><tspan x="192.0" dy="17">and label</tspan><tspan x="192.0" dy="17">mapping</tspan></text><line class="ln" x1="248" y1="88" x2="262" y2="88" marker-end="url(#m4)"/><rect class="bx strong" x="262" y="40" width="112" height="96"/><text class="t" x="318.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="318.0" dy="0">Annotation</tspan><tspan x="318.0" dy="17">agreement</tspan><tspan x="318.0" dy="17">check</tspan></text><line class="ln" x1="374" y1="88" x2="388" y2="88" marker-end="url(#m4)"/><rect class="bx" x="388" y="40" width="112" height="96"/><text class="t" x="444.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="444.0" dy="0">Author-level</tspan><tspan x="444.0" dy="17">stratified</tspan><tspan x="444.0" dy="17">splits</tspan></text><line class="ln" x1="500" y1="88" x2="514" y2="88" marker-end="url(#m4)"/><rect class="bx" x="514" y="40" width="112" height="96"/><text class="t" x="570.0" y="79.5" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="570.0" dy="0">TF-IDF + SVM</tspan><tspan x="570.0" dy="17">XLM-RoBERTa</tspan></text><line class="ln" x1="626" y1="88" x2="640" y2="88" marker-end="url(#m4)"/><rect class="bx strong" x="640" y="40" width="112" height="96"/><text class="t" x="696.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="696.0" dy="0">Macro-F1 with</tspan><tspan x="696.0" dy="17">bootstrap</tspan><tspan x="696.0" dy="17">intervals</tspan></text><line class="ln" x1="318" y1="136" x2="318" y2="168" stroke-dasharray="3 3"/><text class="s" x="318" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="318" dy="0">Threshold α ≥ .70</tspan></text><text class="t sf" x="318" y="206.0" font-size="17" text-anchor="middle" dominant-baseline="middle"><tspan x="318" dy="0">Original labels ≈ .41</tspan></text><line class="ln" x1="696" y1="136" x2="696" y2="168" stroke-dasharray="3 3"/><text class="s" x="696" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="696" dy="0">Threshold ≥ .70</tspan></text><text class="t sf" x="696" y="206.0" font-size="17" text-anchor="middle" dominant-baseline="middle"><tspan x="696" dy="0">Baselines .577 · .576</tspan></text><line class="hl" x1="10" y1="236" x2="760" y2="236"/><text class="s" x="10" y="258.0" font-size="12.5" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Thresholds were fixed before testing. Both fell short and are reported as such: a feasibility result, not a validated model.</tspan></text></svg></button>
+     <figcaption><span class="st dev">Proof of concept</span><h4>Text-classification workflow</h4><p>Runs end to end on real data; neither threshold was met.</p></figcaption>
+    </figure>
+    <figure class="fig" data-lb="figs" data-title="CySerenity: proposed framework" data-meta="Proposed, subject to funding" data-ctx="The next stage moves from classifying single messages to anticipating escalation in whole exchanges, and to preventive responses designed with children, parents and schools. Nothing here is completed or validated.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: CySerenity proposed framework"><svg viewBox="0 0 728 260" style="aspect-ratio:728/260" role="img" aria-label="Proposed framework: reliable annotation, then escalation and roles, then context-sensitive prevention, grounded in children’s rights and privacy" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="10" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Proposed next stage, subject to funding</tspan></text><rect class="bx" x="10" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="118" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="118" dy="0">Reliable</tspan><tspan x="118" dy="30">annotation</tspan></text><text class="s" x="118" y="140.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="118" dy="0">Trained annotators,</tspan><tspan x="118" dy="16">two-layer taxonomy</tspan></text><line class="ln" x1="226" y1="115" x2="256" y2="115" marker-end="url(#m5)" stroke-dasharray="2 4"/><rect class="bx" x="256" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="364" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Escalation</tspan><tspan x="364" dy="30">and roles</tspan></text><text class="s" x="364" y="140.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Whole exchanges,</tspan><tspan x="364" dy="16">shifting roles</tspan></text><line class="ln" x1="472" y1="115" x2="502" y2="115" marker-end="url(#m5)" stroke-dasharray="2 4"/><rect class="bx" x="502" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="610" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="610" dy="0">Context-sensitive</tspan><tspan x="610" dy="30">prevention</tspan></text><text class="s" x="610" y="132.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="610" dy="0">Designed and evaluated</tspan><tspan x="610" dy="16">with children, parents</tspan><tspan x="610" dy="16">and schools</tspan></text><rect class="band" x="10" y="208" width="708" height="40"/><text class="t" x="364" y="228.0" font-size="14" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Children’s rights and privacy considered from the outset</tspan></text></svg></button>
+     <figcaption><span class="st plan">Proposed</span><h4>CySerenity framework</h4><p>From reliable annotation to context-sensitive prevention.</p></figcaption>
+    </figure>
+    <figure class="fig slot" data-preview hidden>
+     <div class="fthumb empty"><span>Prototype screenshot</span></div>
+     <figcaption><span class="st use">Internal prototype</span><h4>Prototype interface</h4><p>Space for screenshots when a prototype is ready to show.</p></figcaption>
+    </figure>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- Work -->
+<section class="sec" id="work">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Selected Work</h2>
+   <p class="sub">Choose a domain to see its projects, or explore the six featured cases.</p>
+  </div>
+  <div class="doms" id="doms"></div>
+  <div class="showing" id="showing" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+  <div class="after">
+   <button class="btn" id="allbtn" type="button"></button>
+   <small class="note">Commercial and consultancy clients are not named, and confidential project details are left out.</small>
+  </div>
+ </div>
+</section>
+
+<!-- Capabilities -->
+<section class="sec" id="capabilities">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Capabilities</h2>
+   <p class="sub">Transferable capabilities, not rated. Each project shows the capabilities it evidences.</p>
+  </div>
+  <ul class="capl" id="caps"></ul>
+ </div>
+</section>
+
+<!-- Journey -->
+<section class="sec" id="journey">
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Academic Expertise</h2>
+  </div>
+
+  <div class="rs">
+   <h3>An international and interdisciplinary perspective</h3>
+   <div class="rbody">
+    <p>My academic and professional career spans Iran, Malaysia, the United Arab Emirates and, most recently, the United Kingdom. Working across different academic, cultural and professional environments has shaped my approach to research, teaching and interdisciplinary collaboration.</p>
+    <details class="more-toggle">
+     <summary><span class="o">Read more</span><span class="c">Show less</span></summary>
+     <p>My background in communication science encompasses empirical social research, cross-cultural measurement, higher education, postgraduate supervision, media and cultural studies, and applied communication. My professional experience in cultural and commercial environments has further broadened my understanding of how knowledge is communicated, interpreted and translated into practice.</p>
+    <p>This international perspective informs my current research into children’s digital wellbeing, online safety and responsible AI, particularly the ways in which cultural contexts, social environments and technological systems shape children’s digital experiences and vulnerabilities.</p>
+    </details>
+   </div>
+  </div>
+
+  <div class="rs">
+   <h3>Principal areas of expertise</h3>
+   <div class="rbody wide">
+    <div class="xp xp-main">
+     <div>
+      <h4>Child online safety and digital wellbeing</h4>
+      <p class="xlede">How children encounter online risks, how those risks are classified, and which family and individual factors protect children.</p>
+      <ul>
+       <li>Funded programme with 1,200 schoolchildren in eight schools; doctoral study of 420 matched child–parent pairs within it</li>
+       <li>Articles in <em>Child Indicators Research</em>, <em>Sexuality &amp; Culture</em> and the <em>International Journal of Mental Health and Addiction</em></li>
+       <li><em>DigiParenting</em> (2023), evidence-based guidance for parents</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Social and behavioural research methodology</h4>
+      <p class="xlede">Survey design and measurement across cultures, structural equation modelling and mixed methods, applied in research with children and families.</p>
+      <ul>
+       <li>Adaptation and validation of a 39-item online-risk scale from EU Kids Online and the US Youth Internet Safety Surveys</li>
+       <li>EFA, CFA, CB-SEM and PLS-SEM in AMOS and SmartPLS; SPSS; interviews and thematic analysis in ATLAS.ti</li>
+       <li>Ministry and school approvals, parental consent and classroom administration across eight schools</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="rs">
+   <h3>Supporting expertise</h3>
+   <div class="rbody wide">
+    <div class="xp xp-sub">
+     <div>
+      <h4>Higher education and research supervision</h4>
+      <ul>
+       <li>Eleven semesters of university teaching, mostly postgraduate, 2016–2022</li>
+       <li>Principal supervisor for 13 master’s theses and co-supervisor for 20; examiner for more than 16</li>
+       <li>Reviewer for 12 international journals</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Media, culture and communication</h4>
+      <ul>
+       <li>Postgraduate teaching in semiotics, mass media and popular culture</li>
+       <li>Professional practice in visual culture, presenting artists’ work to international audiences</li>
+       <li>Strategic communication, journalism and editorial work</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Computational research and responsible AI</h4>
+      <ul>
+       <li>A two-layer behavioural taxonomy of cyber-aggression and a feasibility study on English and Spanish corpora</li>
+       <li>Annotation reliability and thresholds fixed in advance</li>
+       <li>Product ownership of AI-assisted systems with human approval steps</li>
+      </ul>
+     </div>
+    </div>
+    <p class="fnote">Software development is carried out with AI coding assistance; this is not independent software engineering. Gallery work was professional practice, not academic research.</p>
+   </div>
+  </div>
+
+  <div class="rs">
+   <h3>Professional experience</h3>
+   <div class="rbody">
+    <details class="acc pro"><summary><b>Communication, cultural and commercial roles</b><span>1993 to 2026 · Iran, Malaysia, United Arab Emirates</span></summary>
+     <div class="in" style="max-width:none">
+    <dl class="mrows">
+     <dt>2024–2026</dt><dd><b>Operational manager, trading company, Dubai.</b> Branch operations, invoicing, VAT, corporate tax and freight coordination; product owner for internal AI-assisted operations software.</dd>
+     <dt>2015–2021</dt><dd><b>Communications and public relations, Tehran.</b> Campaign strategy, public relations structures and organisational learning content for private-sector clients.</dd>
+     <dt>Art gallery</dt><dd><b>Public relations and international communication</b> for a family art gallery.</dd>
+     <dt>1993–2011</dt><dd><b>Journalism and public relations</b> in Iran and Malaysia.</dd>
+     <dt>Training</dt><dd>OSINT Fundamentals, GACS Academy (2026); AMOS workshop, University of Malaya (2013); scientific writing and postgraduate research, UPM (2011); SPSS, UPM (2010); grounded theory, UPM (2009).</dd>
+    </dl>
+     </div>
+    </details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- Gallery: filled from GALLERY in the script; hidden while empty -->
+<section class="sec" id="gallery" hidden>
+ <div class="wrap">
+  <div class="head rv">
+   <h2>Research and Speaking Gallery</h2>
+   <p class="sub">Talks, events, fieldwork and public engagement. Select an image to enlarge it.</p>
+  </div>
+  <div id="gcats"></div>
+ </div>
+</section>
+
 <!-- Research library -->
 <section class="sec" id="library">
  <div class="wrap">
@@ -695,7 +832,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
    <p class="sub">Search by title, co-author, journal or year. Where a legal open copy exists, you can read or download it; otherwise request a copy from me.</p>
   </div>
   <div class="ltools">
-   <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search the library" aria-label="Search the research library" autocomplete="off"></label>
+   <label class="search"><svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search the library" aria-label="Search the research library" autocomplete="off"></label>
    <select id="sort" aria-label="Sort order"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
   </div>
   <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
@@ -716,6 +853,13 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
   </div>
  </div>
 </footer>
+
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+ <div class="dtop"><span class="pd" id="lb-n"></span><button class="x" type="button" id="lb-x" aria-label="Close">×</button></div>
+ <div class="lbstage" id="lb-s"></div>
+ <div class="lbcap"><h3 id="lb-t"></h3><p class="lbmeta" id="lb-m"></p><p id="lb-c"></p></div>
+ <div class="dnav"><button class="link" type="button" id="lb-p">← Previous</button><button class="link" type="button" id="lb-f">Next →</button></div>
+</dialog>
 
 <dialog class="case" id="case" aria-labelledby="case-t">
  <div class="dtop"><span class="pd" id="case-d"></span><button class="x" type="button" id="case-x" aria-label="Close">×</button></div>
@@ -889,7 +1033,7 @@ const q=$('q'),sortSel=$('sort'),list=$('pubs');
 const opts=[['all','All',P.length],['j','Journal articles',count('j')],['p','Proceedings',count('p')],['b','Books',count('b')],['r','Preprints',count('r')],['c','Conference talks',count('c')]];
 $('chips').innerHTML=opts.map(([k,n,c])=>`<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k==='all'}">${esc(n)}<small>${c}</small></button>`).join('');
 const me=/(Teim\w*ri|Teimoury|Teimmouri), M\./g;
-const I={pdf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>',dl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>',abs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>'};
+const I={pdf:'<svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>',dl:'<svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',ext:'<svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',mail:'<svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>',abs:'<svg viewBox="0 0 24 24" style="aspect-ratio:24/24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>'};
 const hl=(html,t)=>{if(!t)return html;const re=new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi');return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(re,'<mark>$1</mark>'))};
 const row=(p,t)=>{
  const a=accFor(p),acts=[];
@@ -938,7 +1082,35 @@ if(location.hash.length>1){const id=decodeURIComponent(location.hash.slice(1));c
 /* Current section in the header */
 const navLinks=[...document.querySelectorAll('.bar nav a')];
 const secObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['about','work','capabilities','journey','research','library','contact'].forEach(id=>secObs.observe($(id)));
+/* Gallery. Add photographs here: only images you own or have permission to use, and no identifiable children.
+   {src:'img/gallery/file.jpg', cat:'talks'|'events'|'field'|'media', title:'', date:'', ctx:'', alt:''} */
+const GALLERY=[];
+const GCATS={talks:'Talks and conference presentations',events:'Research events and workshops',field:'Fieldwork and academic life',media:'Media and public engagement'};
+const preview=new URLSearchParams(location.search).has('preview');
+if(GALLERY.length||preview){
+ $('gallery').hidden=false;$('nav-gallery').hidden=false;
+ $('gcats').innerHTML=Object.entries(GCATS).map(([k,name])=>{
+  const items=GALLERY.filter(g=>g.cat===k);
+  if(!items.length&&!preview)return '';
+  const cells=items.length?items.map(g=>`<figure class="gi" data-lb="gallery" data-title="${esc(g.title)}" data-meta="${esc(g.date)}" data-ctx="${esc(g.ctx)}"><button class="gthumb" type="button" aria-label="Enlarge: ${esc(g.title)}"><img src="${esc(g.src)}" alt="${esc(g.alt||g.title)}" loading="lazy"></button><figcaption><b>${esc(g.title)}</b><span>${esc(g.date)}</span></figcaption></figure>`).join('')
+   :'<figure class="gi"><div class="gthumb empty"><span>Image to be added</span></div><figcaption><b>Caption</b><span>Date · context</span></figcaption></figure>'.repeat(2);
+  return `<div class="gcat"><h3>${esc(name)}</h3><div class="ggrid">${cells}</div></div>`}).join('');
+}
+if(preview)document.querySelectorAll('[data-preview]').forEach(e=>e.hidden=false);
+
+/* Lightbox for figures and gallery images */
+const lb=$('lb');let lbSet=[],lbI=0;
+const lbShow=i=>{lbI=(i+lbSet.length)%lbSet.length;const f=lbSet[lbI];
+ const v=f.querySelector('svg,img').cloneNode(true);v.removeAttribute('loading');$('lb-s').replaceChildren(v);
+ $('lb-t').textContent=f.dataset.title;$('lb-m').textContent=f.dataset.meta||'';$('lb-c').textContent=f.dataset.ctx||'';
+ $('lb-n').textContent=lbSet.length>1?`${lbI+1} of ${lbSet.length}`:'';$('lb-p').hidden=$('lb-f').hidden=lbSet.length<2};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lb] .fthumb,[data-lb] .gthumb');if(!b)return;const f=b.closest('[data-lb]');
+ lbSet=[...document.querySelectorAll(`[data-lb="${f.dataset.lb}"]`)].filter(x=>!x.hidden);lbShow(lbSet.indexOf(f));if(!lb.open)lb.showModal()});
+$('lb-x').addEventListener('click',()=>lb.close());$('lb-p').addEventListener('click',()=>lbShow(lbI-1));$('lb-f').addEventListener('click',()=>lbShow(lbI+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')lbShow(lbI-1);if(e.key==='ArrowRight')lbShow(lbI+1)});
+
+['about','research','models','work','capabilities','journey','gallery','library','contact'].forEach(id=>secObs.observe($(id)));
 
 /* Restrained entrance motion */
 const rv=[...document.querySelectorAll('.rv')];
