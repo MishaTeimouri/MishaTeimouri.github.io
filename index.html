@@ -265,6 +265,46 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:860px){.rs{grid-template-columns:1fr}.rs>h3{padding-top:0}}
 @media (max-width:620px){.areas,.finds .fhead,.finds .frow{grid-template-columns:1fr}.finds .fhead{display:none}.finds .frow p:last-child::before{content:"Why it matters: ";color:var(--ink);font-weight:500}.traj li{grid-template-columns:1fr}.rp dl,.mrows{grid-template-columns:1fr}.rp dt,.mrows dt{border-bottom:0;padding-bottom:0}.rp dd,.mrows dd{padding-top:4px}}
 
+/* Expertise */
+.rbody.wide{max-width:none}
+.xp{display:grid;gap:0 clamp(24px,4vw,56px);border-top:1px solid var(--ink)}
+.xp-main{grid-template-columns:1fr 1fr}
+.xp-sub{grid-template-columns:repeat(3,1fr);border-top-color:var(--line)}
+.xp>div{padding:22px 0 8px}
+.xp h4{font:400 clamp(24px,2.4vw,32px)/1.15 var(--serif);margin-bottom:10px}
+.xp-sub h4{font-size:clamp(21px,1.9vw,24px)}
+.xlede{color:var(--soft);margin-bottom:14px}
+.xp ul{list-style:none;border-top:1px solid var(--line)}
+.xp li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+@media (max-width:1000px){.xp-sub{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.xp-main,.xp-sub{grid-template-columns:1fr}}
+.mrows dd b{font-weight:600}
+/* Research evolution */
+.evo{display:grid;grid-template-columns:repeat(5,1fr);gap:0 clamp(16px,2vw,28px);margin-bottom:44px}
+.evo-groups{grid-column:1/-1;display:grid;grid-template-columns:subgrid;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:14px}
+.evo-groups .g1{grid-column:1/4}.evo-groups .g2{grid-column:4}.evo-groups .g3{grid-column:5}
+.evo-groups span{padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.evo-groups .g2{border-bottom-style:dashed}.evo-groups .g3{border-bottom-style:dotted}
+.evo-stage{position:relative;padding-top:34px}
+.evo-stage::before{content:"";position:absolute;top:8px;left:0;right:calc(-1 * clamp(16px,2vw,28px));border-top:1.5px solid var(--ink)}
+.evo-stage:last-child::before{right:0}
+.evo-stage.dev::before{border-top-style:dashed}
+.evo-stage.plan::before{border-top-style:dotted}
+.evo-dot{position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ink);background:var(--ink)}
+.evo-stage.dev .evo-dot{background:var(--bg);border-style:dashed}
+.evo-stage.plan .evo-dot{background:var(--bg);border-style:dotted}
+.evo-stage h4{font:400 clamp(20px,1.7vw,23px)/1.2 var(--serif);margin-bottom:8px}
+.evo-stage p{color:var(--soft);font-size:15px;margin-bottom:10px}
+.evo-stage small{display:block;font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1000px){.evo{grid-template-columns:1fr;gap:0}.evo-groups{display:none}.evo-stage{padding:0 0 26px 34px}.evo-stage::before{top:16px;bottom:0;left:6px;right:auto;border-top:0;border-left:1.5px solid var(--ink)}.evo-stage.dev::before{border-left-style:dashed}.evo-stage.plan::before{border-left-style:dotted}.evo-stage:last-child::before{display:none}.evo-dot{top:2px}.evo-stage .sr{position:static;width:auto;height:auto;clip:auto;display:block;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:8px}}
+.miles ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;border-top:1px solid var(--line)}
+.miles li{padding:14px 0;border-bottom:1px solid var(--line)}
+.miles b{display:block;font:400 22px/1.2 var(--serif);font-weight:400}
+.miles span{font-size:14px;color:var(--soft)}
+@media (max-width:1000px){.miles ol{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.miles ol{grid-template-columns:1fr}}
+
 /* Library */
 .ltools{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:16px}
 .search{position:relative}
@@ -333,7 +373,7 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  <div class="wrap">
   <a class="mark" href="#top">Misha Teimouri</a>
   <nav aria-label="Sections">
-   <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#journey">Journey</a><a href="#research">Research</a><a href="#library">Library</a><a href="#contact">Contact</a>
+   <a href="#about">About</a><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#journey">Expertise</a><a href="#research">Research</a><a href="#library">Library</a><a href="#contact">Contact</a>
   </nav>
  </div>
 </header>
@@ -406,51 +446,90 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
 <section class="sec" id="journey">
  <div class="wrap">
   <div class="head rv">
-   <h2>Professional Journey</h2>
-   <p class="sub">Six settings, each adding to the same foundation, and what I learned in each.</p>
+   <h2>Academic Expertise</h2>
   </div>
-  <div class="tabs" role="tablist" aria-label="Journey">
-   <button role="tab" id="tab-career" aria-controls="p-career" aria-selected="true">Career</button>
-   <button role="tab" id="tab-learning" aria-controls="p-learning" aria-selected="false" tabindex="-1">Continuous learning</button>
-  </div>
-  <div role="tabpanel" id="p-career" aria-labelledby="tab-career">
-   <details class="acc stage"><summary><b>Communication foundations</b><span>Communication and creative practice</span></summary><div class="in"><p>Journalism, public relations, editorial management and organisational communication in Iran: interviewing, writing, presenting, content production and work with stakeholders, and the habit of understanding an audience first.</p></div></details>
-   <details class="acc stage"><summary><b>Postgraduate education and research in Malaysia</b><span>Research and behavioural science</span></summary><div class="in"><p>A master’s and a PhD at Universiti Putra Malaysia turned an interest in communication into empirical research on children’s online risk.</p></div></details>
-   <details class="acc stage"><summary><b>Return to Iran and academic transition</b><span>Communication and creative practice · Education and knowledge transfer</span></summary><div class="in"><p>On my return I completed the doctoral formalities and defence, arranged recognition of my qualifications, applied for university posts, and took on selected independent projects in communication and organisational learning.</p></div></details>
-   <details class="acc stage"><summary><b>Academic practice and strategic consultancy</b><span>Education and knowledge transfer · Communication and creative practice · Research and behavioural science</span></summary><div class="in"><p>University teaching and postgraduate supervision, alongside consultancy in campaigns, public relations and organisational learning.</p></div></details>
-   <details class="acc stage"><summary><b>Creative industries and international communication</b><span>Communication and creative practice</span></summary><div class="in"><p>Communication for my family’s art gallery, working with artists and international audiences.</p></div></details>
-   <details class="acc stage"><summary><b>Applied technology and operational innovation</b><span>Technology and applied AI · Research and behavioural science</span></summary><div class="in"><p>From 2023 in Dubai, operations management and AI-assisted product development, alongside continued research on children’s digital wellbeing.</p></div></details>
-  </div>
-  <div role="tabpanel" id="p-learning" aria-labelledby="tab-learning" hidden>
-   <p class="sub" style="margin-bottom:24px">Most of what I have added since my PhD I learned by doing it in an unfamiliar setting.</p>
-   <ul class="agile">
-    <li><span class="d">International research</span><span><b>Malaysia</b>Studied and researched in English in a new country, adapted European and US instruments for Malaysian children, and secured approvals from education authorities and schools.</span></li>
-    <li><span class="d">Higher education</span><span><b>Tehran</b>Moved from doing research to teaching it, at three universities, and supervised master’s researchers from proposal to defence.</span></li>
-    <li><span class="d">Creative communication</span><span><b>Art gallery</b>Learned to present artists to international audiences through interviews, portfolios, social media and the website.</span></li>
-    <li><span class="d">Operational management</span><span><b>Dubai</b>Took on invoicing, VAT, corporate tax and freight coordination in a trading business, then mapped those processes for software.</span></li>
-    <li><span class="d">AI-assisted product development</span><span><b>Dubai and London</b>Learned to specify, direct and test software built with AI assistance, from internal tools to a scheduling system and a text-classification pipeline.</span></li>
-   </ul>
-   <div class="sp">
-    <details class="acc"><summary><b>Expertise, experience and developing skills</b><span>Four levels, from established expertise to skills still developing</span></summary>
-     <div class="in" style="max-width:none">
-      <div class="tiers">
-       <div><h4>Established expertise</h4><p>Practised over many years in research, teaching and paid work.</p><ul><li>Survey design and cross-cultural measurement</li><li>SEM and PLS-SEM in SPSS, AMOS and SmartPLS</li><li>Interviews, thematic and content analysis in ATLAS.ti</li><li>Interviewing, editorial writing and PR strategy</li><li>Postgraduate teaching and thesis supervision</li></ul></div>
-       <div><h4>Applied experience</h4><p>Developed through projects, outside my original training.</p><ul><li>Campaign strategy and committee management</li><li>Digital content, social media and website management</li><li>Product ownership and requirements analysis</li><li>Workflow and approval design</li></ul></div>
-       <div><h4>Developing technical competencies</h4><p>Built with AI coding assistance; this is not independent software engineering.</p><ul><li>React interfaces; FastAPI with PostgreSQL</li><li>Spreadsheet and document automation</li><li>Python text classification: data preparation, agreement checks, TF-IDF with linear SVM</li><li>Exploring: transformer fine-tuning (trial runs), R and lavaan, automated testing</li></ul></div>
-       <div><h4>Transferable skills</h4><p style="margin:0;color:inherit">Analytical thinking, coordination, knowledge translation and the rest are set out, with evidence, in the <a href="#capabilities">capabilities table</a>.</p></div>
-      </div>
-     </div>
-    </details>
-    <details class="acc"><summary><b>Documented training</b><span>Courses and workshops with a record of completion</span></summary>
-     <div class="in"><ul style="padding-left:18px">
-      <li>OSINT Fundamentals, GACS Academy, 2026 (self-study course; certificate and 100% final assessment)</li>
-      <li>AMOS workshop, University of Malaya, 2013</li>
-      <li>Scientific writing and postgraduate research, UPM, 2011</li>
-      <li>SPSS, UPM, 2010; grounded theory, UPM, 2009</li>
-     </ul></div>
-    </details>
+
+  <div class="rs rv">
+   <h3>An international and interdisciplinary perspective</h3>
+   <div class="rbody">
+    <p>My academic and professional career spans Iran, Malaysia, the United Arab Emirates and, most recently, the United Kingdom. Working across different academic, cultural and professional environments has shaped my approach to research, teaching and interdisciplinary collaboration.</p>
+    <p>My background in communication science encompasses empirical social research, cross-cultural measurement, higher education, postgraduate supervision, media and cultural studies, and applied communication. My professional experience in cultural and commercial environments has further broadened my understanding of how knowledge is communicated, interpreted and translated into practice.</p>
+    <p>This international perspective informs my current research into children’s digital wellbeing, online safety and responsible AI, particularly the ways in which cultural contexts, social environments and technological systems shape children’s digital experiences and vulnerabilities.</p>
    </div>
-   <p style="margin-top:24px;color:var(--soft)">Languages: Persian, native; English, professional working proficiency.</p>
+  </div>
+
+  <div class="rs rv">
+   <h3>Principal areas of expertise</h3>
+   <div class="rbody wide">
+    <div class="xp xp-main">
+     <div>
+      <h4>Child online safety and digital wellbeing</h4>
+      <p class="xlede">How children encounter online risks, how those risks are classified, and which family and individual factors protect children.</p>
+      <ul>
+       <li>Funded programme with 1,200 schoolchildren in eight schools; doctoral study of 420 matched child–parent pairs within it</li>
+       <li>Articles in <em>Child Indicators Research</em>, <em>Sexuality &amp; Culture</em> and the <em>International Journal of Mental Health and Addiction</em></li>
+       <li><em>DigiParenting</em> (2023), evidence-based guidance for parents</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Social and behavioural research methodology</h4>
+      <p class="xlede">Survey design and measurement across cultures, structural equation modelling and mixed methods, applied in research with children and families.</p>
+      <ul>
+       <li>Adaptation and validation of a 39-item online-risk scale from EU Kids Online and the US Youth Internet Safety Surveys</li>
+       <li>EFA, CFA, CB-SEM and PLS-SEM in AMOS and SmartPLS; SPSS; interviews and thematic analysis in ATLAS.ti</li>
+       <li>Ministry and school approvals, parental consent and classroom administration across eight schools</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="rs rv">
+   <h3>Supporting expertise</h3>
+   <div class="rbody wide">
+    <div class="xp xp-sub">
+     <div>
+      <h4>Higher education and research supervision</h4>
+      <ul>
+       <li>Eleven semesters of university teaching, mostly postgraduate, 2016–2022</li>
+       <li>Research methods, advanced research methods, communication studies, international communication law and public relations management</li>
+       <li>Principal supervisor for 13 master’s theses and co-supervisor for 20; examiner for more than 16</li>
+       <li>Member of a departmental research council; reviewer for 12 international journals</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Media, culture and communication</h4>
+      <ul>
+       <li>Postgraduate teaching in semiotics, mass media and popular culture</li>
+       <li>Professional practice in visual culture: artist interviews, portfolios and editorial content presenting artists’ work to international audiences</li>
+       <li>Strategic communication: a national campaign for domestic production and public relations for private-sector clients</li>
+       <li>Earlier journalism and editorial work</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Computational research and responsible AI</h4>
+      <ul>
+       <li>A two-layer behavioural taxonomy of cyber-aggression and a feasibility study on English and Spanish corpora</li>
+       <li>Annotation reliability, evaluation thresholds fixed in advance and transparent reporting of negative results</li>
+       <li>Product ownership of AI-assisted systems: requirements, editable rules, permissions and human approval steps</li>
+      </ul>
+     </div>
+    </div>
+    <p class="fnote">Software development is carried out with AI coding assistance; this is not independent software engineering. Gallery work was professional practice, not academic research.</p>
+   </div>
+  </div>
+
+  <div class="rs rv">
+   <h3>Professional experience</h3>
+   <div class="rbody">
+    <dl class="mrows">
+     <dt>2024–2026</dt><dd><b>Operational manager, trading company, Dubai.</b> Branch operations, invoicing, VAT, corporate tax and freight coordination; product owner for internal AI-assisted operations software.</dd>
+     <dt>2015–2021</dt><dd><b>Communications and public relations, Tehran.</b> Campaign strategy, public relations structures and organisational learning content for private-sector clients.</dd>
+     <dt>Art gallery</dt><dd><b>Public relations and international communication</b> for a family art gallery.</dd>
+     <dt>1993–2011</dt><dd><b>Journalism and public relations</b> in Iran and Malaysia.</dd>
+     <dt>Training</dt><dd>OSINT Fundamentals, GACS Academy (2026); AMOS workshop, University of Malaya (2013); scientific writing and postgraduate research, UPM (2011); SPSS, UPM (2010); grounded theory, UPM (2009).</dd>
+    </dl>
+   </div>
   </div>
  </div>
 </section>
@@ -473,20 +552,28 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
   </div>
 
   <div class="rs rv" id="r-trajectory">
-   <h3>Research trajectory</h3>
-   <div class="rbody">
-    <ol class="traj">
-     <li><span class="ty">2011–2015</span><div><h4>Understanding how children encounter harm</h4><p>School-based survey fieldwork in Malaysia asked children aged 9 to 16, and their parents, what children actually meet online and what follows. Starting from children’s own reports rather than adult assumptions set the direction for what came next.</p><span class="st done">Completed</span></div></li>
-     <li><span class="ty">2011–2016</span><div><h4>Classifying and measuring risk</h4><p>Those reports had to be measured with instruments designed in Europe and the United States. Testing whether they held for Malaysian children led to the adaptation and validation of a 39-item risk scale, and later to a co-authored Asian classification of children’s cyber risks.</p><span class="st done">Completed</span></div></li>
-     <li><span class="ty">2011–2018</span><div><h4>Explaining protection</h4><p>With risk measured reliably, the question became what reduces it. I brought parental mediation, protection motivation and health belief models together into one model of online protection and tested it on matched child and parent data.</p><span class="st done">Completed</span></div></li>
-     <li><span class="ty">2014–2023</span><div><h4>Parental mediation and digital parenting</h4><p>Because family practices mattered, I followed parental mediation into gaming, screen time and children’s positive use of the internet with colleagues in Malaysia, the UK and Iran, and wrote <em>DigiParenting</em> (2023) to carry the evidence to parents.</p><span class="st done">Published</span></div></li>
-     <li><span class="ty">2023–2026</span><div><h4>From categories to computation</h4><p>Classifying risk raised a new question: could a behavioural description of cyber-aggression guide automated detection? I developed a two-layer taxonomy, recording what an aggressive act does and the role each participant plays, and tested its feasibility on two public corpora.</p><span class="st dev">Exploratory</span></div></li>
-     <li><span class="ty">Next</span><div><h4>Anticipating and preventing harm</h4><p>Aggression builds through exchanges in which roles shift. The next stage asks whether conversational dynamics and changing participant roles can act as early-warning signals, and how context-sensitive interventions could respond before harm escalates.</p><span class="st plan">Proposed</span></div></li>
-    </ol>
-    <div class="plate">
-     <h4 class="ph">Outputs and roles, 2011–2026</h4>
-     <div class="fig" role="img" aria-label="Timeline of research outputs and roles, 2011 to 2026"><svg id="tl"></svg></div>
-     <div class="legend" id="legend"></div>
+   <h3>Research evolution</h3>
+   <div class="rbody wide">
+    <div class="evo" role="list" aria-label="Five connected stages of the research, from understanding harm to preventing it">
+     <div class="evo-groups" aria-hidden="true"><span class="g1">Completed empirical research</span><span class="g2">Exploratory feasibility</span><span class="g3">Future direction</span></div>
+     <div class="evo-stage done" role="listitem"><span class="evo-dot"></span><h4>Understanding children’s online experiences</h4><p>What children aged 9 to 16 meet online, from their own and their parents’ reports.</p><small>Funded programme · doctoral study</small><span class="sr">Status: completed</span></div>
+     <div class="evo-stage done" role="listitem"><span class="evo-dot"></span><h4>Classifying online harm</h4><p>Risk categories and a 39-item scale adapted and validated beyond the countries where they were designed.</p><small><em>Child Indicators Research</em> 2016 · <em>Intellectual Discourse</em> 2023</small><span class="sr">Status: completed</span></div>
+     <div class="evo-stage done" role="listitem"><span class="evo-dot"></span><h4>Protective mechanisms</h4><p>Parental mediation, risk perception and self-efficacy tested in an integrated protection model.</p><small><em>Sexuality &amp; Culture</em> 2018 · <em>DigiParenting</em> 2023</small><span class="sr">Status: completed</span></div>
+     <div class="evo-stage dev" role="listitem"><span class="evo-dot"></span><h4>Computational classification and early signals</h4><p>A behavioural taxonomy of cyber-aggression tested for feasibility on English and Spanish corpora.</p><small>Preprint and code, Zenodo 2026</small><span class="sr">Status: exploratory</span></div>
+     <div class="evo-stage plan" role="listitem"><span class="evo-dot"></span><h4>Responsible AI-supported prevention</h4><p>Whether shifting roles and conversational dynamics can signal escalation, and how context-sensitive interventions could respond.</p><small>Proposed, subject to funding</small><span class="sr">Status: proposed</span></div>
+    </div>
+    <div class="miles">
+     <h4 class="ph">Academic milestones</h4>
+     <ol>
+      <li><b>2007–2010</b><span>MA studies, Organisational Communication, Universiti Putra Malaysia</span></li>
+      <li><b>2012</b><span>Funded research programme begins (Research University Grant Scheme, RM 100,000)</span></li>
+      <li><b>2015</b><span>PhD, Mass Communication, Universiti Putra Malaysia</span></li>
+      <li><b>2016</b><span>Cross-cultural validation study, <em>Child Indicators Research</em></span></li>
+      <li><b>2016–2022</b><span>University teaching and postgraduate supervision</span></li>
+      <li><b>2018</b><span>Online protection model, <em>Sexuality &amp; Culture</em></span></li>
+      <li><b>2023</b><span><em>DigiParenting</em> published</span></li>
+      <li><b>2026</b><span>CySerenity research plan and feasibility code, Zenodo</span></li>
+     </ol>
     </div>
    </div>
   </div>
@@ -650,19 +737,18 @@ const DOM=[
  ['edu','Education and knowledge transfer','Helping students, parents and organisations use research and learn for themselves.']
 ];
 const INDEX={
- research:[['Doctoral research','r-doctoral'],['Cross-cultural measurement','r-doctoral'],['Funded school-based research coordination','r-rugs'],['Children’s digital wellbeing','r-wellbeing']],
+ research:[['Doctoral research','r-doctoral'],['Cross-cultural measurement','r-doctoral'],['Children’s digital wellbeing','r-wellbeing']],
  tech:[['AI-assisted operations software','t-ops'],['Workforce scheduling system','t-rota'],['CySerenity exploratory computational research','t-cyserenity'],['Workflow design and automation','t-ops']],
  comms:[['Domestic-production campaign','c-campaign'],['Strategic public relations','c-pr'],['Gallery communication','c-gallery'],['Artist interviews and portfolios','c-gallery'],['Website and social media content','c-gallery']],
  edu:[['University teaching','e-teaching'],['Postgraduate supervision','e-supervision'],['DigiParenting','e-digiparenting'],['Organisational learning and educational content','e-learning']]
 };
 const WORK=[
- {id:'r-doctoral',f:1,d:'research',t:'Empirical research on children’s online risks',ctx:'PhD research, Universiti Putra Malaysia',pr:'Online-risk measures and protection models came from Europe and the US. It was not known whether they held for Asian children, or which family factors reduced risk.',me:'Designed and ran a survey of 420 children and their parents or guardians, adapted a 39-item risk scale, and built and tested an integrated protection model.',out:'PhD thesis (2015); articles in <em>Child Indicators Research</em> (2016) and <em>Sexuality &amp; Culture</em> (2018).',st:['done','Completed'],more:'<p><b>Methods.</b> Parallel child and parent questionnaires; scale adaptation from EU Kids Online and the US Youth Internet Safety Surveys; reliability and validity testing; parental mediation, protection motivation and health belief models; PLS-SEM.</p><p><b>Findings.</b> Parental mediation, perceived severity and self-efficacy were associated with lower reported risk, and higher digital literacy with higher reported risk (cross-sectional associations). Risk prevalence differed from European and US findings.</p><p style="margin:0"><b>Related.</b> A co-authored article on classifying children’s cyber risks from an Asian perspective, <em>Intellectual Discourse</em> (2023).</p>'},
- {id:'r-rugs',f:1,d:'research',t:'Funded school-based research coordination',ctx:'Research University Grant Scheme, UPM · RM 100,000',pr:'A funded university study needed data on the benefits and risks of internet use from children across many schools.',me:'Wrote the funded proposal and, as research group member appointed by the principal investigator, coordinated five researchers day to day.',out:'Data from 1,200 pupils aged 9 to 16 in eight schools.',st:['done','Completed'],more:'<p style="margin:0"><b>Methods.</b> Multi-site stratified sampling across two districts; ministry and school approvals; parental consent; questionnaires administered in classrooms.</p>'},
+ {id:'r-doctoral',f:1,d:'research',t:'Children’s online risks and protection: funded programme and doctoral study',ctx:'Universiti Putra Malaysia · Research University Grant Scheme, RM 100,000 · 2011–2015',pr:'Online-risk measures and protection models came from Europe and the US. It was not known whether they held for Asian children, or which family factors reduced risk.',me:'Originated the research idea and wrote the funded proposal; as research group member appointed by the principal investigator, coordinated five researchers. My doctoral study, an integral part of the programme, designed and ran a survey of 420 matched child–parent pairs, adapted a 39-item risk scale, and built and tested an integrated protection model.',out:'Programme fieldwork with 1,200 schoolchildren aged 9 to 16 in eight schools; PhD thesis (2015); articles in <em>Child Indicators Research</em> (2016) and <em>Sexuality &amp; Culture</em> (2018).',st:['done','Completed'],more:'<p><b>Methods.</b> Multi-site stratified sampling across two districts; ministry and school approvals; parental consent; questionnaires administered in classrooms. Parallel child and parent questionnaires; scale adaptation from EU Kids Online and the US Youth Internet Safety Surveys; reliability and validity testing; parental mediation, protection motivation and health belief models; PLS-SEM.</p><p><b>Findings.</b> Parental mediation, perceived severity and self-efficacy were associated with lower reported risk, and higher digital literacy with higher reported risk (cross-sectional associations). Risk prevalence differed from European and US findings.</p><p style="margin:0"><b>Related.</b> A co-authored article on classifying children’s cyber risks from an Asian perspective, <em>Intellectual Discourse</em> (2023).</p>'},
  {id:'t-ops',f:1,d:'tech',t:'AI-assisted operations software',ctx:'Trading company, Dubai',pr:'Invoicing, documentation and catalogue work at a trading company was manual, and its manager was not technical.',me:'As product owner, mapped the processes, defined the business rules and built internal software with AI assistance.',out:'Software in internal use for invoices, documents and a structured product catalogue.',st:['use','Built and used internally'],more:'<p style="margin:0"><b>Design and tools.</b> React mobile app and desktop console; Excel, PDF and Word generation; AI chat and summarisation, with human approval before any email is sent; bilingual interface.</p>'},
  {id:'t-cyserenity',f:1,d:'tech',t:'CySerenity: from behavioural framework to text classification',ctx:'Independent research, 2023 to now',pr:'Could a behaviourally grounded description of cyber-aggression among children be used for automated text classification?',me:'Developed the conceptual framework, directed the AI-assisted build of an experimental pipeline, and set acceptance thresholds before running it.',out:'A research-plan preprint (v1) and reference code (v2) on Zenodo, 2026.',st:['dev','Exploratory · no validated model'],more:'<ul class="lay"><li><b>Published conceptual research</b>Research-plan preprint on Zenodo (v1, May 2026).</li><li><b>Completed exploratory experiments</b>An end-to-end pipeline on two public corpora, Formspring (English) and OffendES (Spanish): data preparation, label mapping, an annotation-agreement check, TF-IDF with linear SVM. Code published as v2 (August 2026).</li><li><b>Preliminary evaluation</b>Baseline macro-F1 of 0.577 and 0.576, below the 0.70 threshold set in advance. The original crowd labels also fell below the agreement threshold.</li><li><b>Next step</b>Re-annotation by trained annotators and full model training, subject to funding. No validated model or intervention is claimed.</li></ul>'},
  {id:'c-gallery',f:1,d:'comms',t:'Gallery and digital communication',ctx:'Family art gallery',pr:'A family art gallery needed to present its artists to local and international audiences.',me:'Led public relations and international communication: interviewed artists, developed their portfolios, produced editorial and digital content, and ran social media and the website.',out:'Artist interviews and portfolios, editorial content, social media and website updates.',st:['done','Completed'],more:'<p style="margin:0"><b>Methods.</b> Interviewing, editorial judgement, digital storytelling and cross-cultural communication.</p>'},
  {id:'e-digiparenting',f:1,d:'edu',t:'DigiParenting and knowledge translation',ctx:'Book and public engagement',pr:'Translating academic research on children’s online risk into accessible guidance that parents can use.',me:'Wrote a book that turns that research into practical guidance for parents, and co-organised and chaired a public session at <em>Be Safe; Go Online</em>, UPM.',out:'<em>DigiParenting: Navigating online risks for children</em>, Writat, 2023 (ISBN 978-9357339063).',st:['done','Published'],more:'',ev:[{src:'img/digiparenting-cover.jpg',alt:'Cover of DigiParenting: Navigating Online Risks for Children by Misha Teimouri',cap:'Book cover, DigiParenting (Writat, 2023). Image from the Amazon listing.'}]},
- {id:'r-wellbeing',d:'research',t:'Parental mediation and children’s digital wellbeing',ctx:'Published research, 2014 to 2020',pr:'How do parents shape children’s and adolescents’ gaming, screen time and positive internet use?',me:'Author or co-author of studies and reviews with colleagues in Malaysia, the UK and Iran.',out:'Articles in the <em>International Journal of Mental Health and Addiction</em> (2015), <em>Education and Health</em> (2016) and the <em>Quarterly Journal of New Media Studies</em> (2020), with conference proceedings.',st:['done','Published'],more:''},
+ {id:'r-wellbeing',f:1,d:'research',t:'Parental mediation and children’s digital wellbeing',ctx:'Published research, 2014 to 2020',pr:'How do parents shape children’s and adolescents’ gaming, screen time and positive internet use?',me:'Author or co-author of studies and reviews with colleagues in Malaysia, the UK and Iran.',out:'Articles in the <em>International Journal of Mental Health and Addiction</em> (2015), <em>Education and Health</em> (2016) and the <em>Quarterly Journal of New Media Studies</em> (2020), with conference proceedings.',st:['done','Published'],more:''},
  {id:'t-rota',d:'tech',t:'Workforce scheduling system',ctx:'Family leisure business, United Kingdom',pr:'Spreadsheet rotas could not apply staffing rules, leave and availability consistently.',me:'As project lead and product owner, gathered requirements from real rotas and managers, defined editable rules and role permissions, and directed AI-assisted development.',out:'A working system for scheduling, leave, availability, shift swaps, reports and notifications.',st:['use','Built and tested · pilot prepared'],more:'<p style="margin:0"><b>Methods and tools.</b> Requirements analysis, layered architecture, security review, automated tests; FastAPI, PostgreSQL and React. Not yet in live operational use.</p>'},
  {id:'c-campaign',d:'comms',t:'National campaign for domestic production',ctx:'Strategic consultancy, Tehran, with a major manufacturer as partner',pr:'A campaign to encourage support for domestic production and the purchase of locally produced goods.',me:'Wrote the strategic plan, managed the committees, produced monthly reports, carried out comparative policy research and produced video content.',out:'Strategic plan, monthly reports, comparative research and video content.',st:['done','Completed'],more:''},
  {id:'c-pr',d:'comms',t:'Strategic public relations',ctx:'Private-sector clients, Tehran',pr:'Organisations needed working PR functions and campaigns.',me:'Designed PR structures, built an events database with protocol training, and managed a retail campaign built around a public slogan competition.',out:'PR structures, an events database, training and a delivered campaign.',st:['done','Completed'],more:''},
@@ -676,9 +762,9 @@ const SKILLS=[
  ['Learning agility',['t-ops','t-rota','t-cyserenity']],
  ['Systems thinking',['r-doctoral','t-rota','t-ops']],
  ['Strategic planning',['c-campaign','c-pr']],
- ['Project coordination',['r-rugs','c-campaign','t-rota']],
+ ['Project coordination',['r-doctoral','c-campaign','t-rota']],
  ['Independent working',['t-cyserenity','e-digiparenting']],
- ['Stakeholder communication',['r-rugs','c-campaign','t-ops']],
+ ['Stakeholder communication',['r-doctoral','c-campaign','t-ops']],
  ['Cross-cultural adaptability',['r-doctoral','c-gallery','e-teaching']],
  ['Creative problem-solving',['c-pr','t-ops']],
  ['Digital content development',['c-gallery','c-campaign','e-learning']],
@@ -743,7 +829,7 @@ const JOURNALS=['Scientific Reports','Frontiers in Psychology','Child Indicators
 const count=k=>P.filter(p=>p.k===k).length;
 
 /* Figures */
-const stats=[[count('j'),'journal articles'],[count('b'),'authored books'],['420','child–parent pairs in the doctoral survey'],['1,200','pupils in eight schools, RUGS project'],['33','master’s theses supervised'],[JOURNALS.length,'journals reviewed for']];
+const stats=[[count('j'),'journal articles'],[count('b'),'authored books'],['1,200','schoolchildren in eight schools, funded programme'],['420','matched child–parent pairs, doctoral study within it'],['33','master’s theses supervised'],[JOURNALS.length,'journals reviewed for']];
 $('stats').innerHTML=stats.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
 $('journals').innerHTML=JOURNALS.map(j=>`<span>${esc(j)}</span>`).join('');
 
@@ -796,35 +882,6 @@ $('caps').innerHTML=SKILLS.map(([n])=>`<li>${esc(n)}</li>`).join('');
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const pick=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})};
 tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];pick(n);n.focus()}})});
-
-/* Research record: monochrome timeline, one mark per output */
-const SHAPE={j:'Journal article',p:'Proceedings',b:'Book',r:'Preprint',c:'Conference talk'};
-const glyph=(k,cx,cy,r)=>k==='j'?`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--ink)"/>`:k==='p'?`<circle cx="${cx}" cy="${cy}" r="${r-0.75}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`:k==='b'?`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="var(--ink)"/>`:k==='r'?`<rect x="${cx-r*.78}" y="${cy-r*.78}" width="${1.56*r}" height="${1.56*r}" transform="rotate(45 ${cx} ${cy})" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>`:`<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--soft)" fill-opacity=".55"/>`;
-$('legend').innerHTML=Object.keys(SHAPE).map(k=>`<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">${glyph(k,7,7,5.5)}</svg>${SHAPE[k]} (${count(k)})</span>`).join('')+'<span>Bands show roles</span>';
-const s=$('tl');
-const draw=()=>{
- const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
- const y0=2010.5,y1=2027,L=4,R=4,x=v=>L+(v-y0)/(y1-y0)*(W-L-R);
- const bandH=W<520?18:22,gap=6,bandsTop=H-24-ROLES.length*(bandH+gap),axisY=bandsTop-14;
- const by={};P.forEach(p=>(by[p.y]=by[p.y]||[]).push(p));
- const order={j:0,p:1,b:2,r:3,c:4};
- const maxN=Math.max(...Object.values(by).map(a=>a.length));
- const colW=(W-L-R)/(y1-y0);
- const r=Math.max(3,Math.min(colW*.3,(axisY-12)/(maxN*2.25)));
- let o='';
- Object.entries(by).forEach(([y,a])=>{a.sort((m,n)=>order[m.k]-order[n.k]).forEach((p,i)=>{o+=`<g class="dot" style="animation-delay:${i*45}ms"><title>${esc(p.y+' · '+T[p.k]+' · '+p.t)}</title>${glyph(p.k,x(+y),axisY-r-4-i*r*2.25,r)}</g>`})});
- o+=`<line x1="${L}" x2="${W-R}" y1="${axisY}" y2="${axisY}" stroke="var(--ink)" stroke-opacity=".4"/>`;
- ROLES.forEach(([n,a,b],i)=>{
-  const yy=bandsTop+i*(bandH+gap),xa=x(a),xb=x(b),w=xb-xa;
-  o+=`<rect x="${xa}" y="${yy}" width="${w}" height="${bandH}" rx="${bandH/2}" fill="var(--ink)" fill-opacity="${.05+i*.025}" stroke="var(--ink)" stroke-opacity=".3"/>`;
-  const fits=n.length*7.2+16<w;
-  o+=fits?`<text class="bl" x="${xa+10}" y="${yy+bandH/2+4.5}">${esc(n)}</text>`:`<text class="bl" x="${xb+8>W-n.length*7.4?xa-8:xb+8}" text-anchor="${xb+8>W-n.length*7.4?'end':'start'}" y="${yy+bandH/2+4.5}">${esc(n)}</text>`;
- });
- const step=W<520?3:W<820?2:1;
- for(let y=2011;y<=2026;y++){if((y-2011)%step)continue;o+=`<text x="${x(y)}" y="${H-4}" text-anchor="middle">${W<520?'’'+String(y).slice(2):y}</text>`}
- s.innerHTML=o;
-};
-new ResizeObserver(draw).observe(s);
 
 /* Research library */
 let kind='all',allPubs=false;
