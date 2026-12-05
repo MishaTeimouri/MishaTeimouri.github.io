@@ -225,6 +225,46 @@ dialog.case[open]{animation:rise .35s cubic-bezier(.2,.7,.2,1)}
 .journals{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .journals span{font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
 
+/* Research */
+.rs{display:grid;grid-template-columns:minmax(10em,15em) 1fr;gap:16px clamp(24px,5vw,72px);padding:clamp(32px,4.5vw,56px) 0;border-top:1px solid var(--line)}
+.rs>h3{font:500 13px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:6px}
+.rbody{min-width:0;max-width:74ch}
+.rbody>p{color:var(--soft)}
+.rbody>p+p{margin-top:14px}
+.rq{font:400 clamp(27px,3.1vw,40px)/1.18 var(--serif);letter-spacing:-.005em;color:var(--ink)!important;margin-bottom:26px}
+.traj{list-style:none;border-top:1px solid var(--line);margin-bottom:36px}
+.traj li{display:grid;grid-template-columns:6.5em 1fr;gap:4px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.traj .ty{font:400 20px/1.3 var(--serif);color:var(--soft)}
+.traj h4{font:400 clamp(22px,2vw,26px)/1.2 var(--serif);margin-bottom:6px}
+.traj p{color:var(--soft);font-size:16px;margin-bottom:8px}
+.st.plan::before{border-style:dotted;background:none}
+.ph{font:400 22px/1.2 var(--serif);margin-bottom:14px}
+.rbody .plate{margin-bottom:0}
+.areas{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:1px solid var(--line)}
+.areas li{padding:16px 0;border-bottom:1px solid var(--line)}
+.areas strong{display:block;font:400 22px/1.25 var(--serif);margin-bottom:4px}
+.areas span{color:var(--soft);font-size:15px}
+.rp{padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid var(--line)}
+.rp:last-child{margin-bottom:0;border-bottom:0;padding-bottom:0}
+.rp h4{font:400 clamp(24px,2.4vw,31px)/1.15 var(--serif);letter-spacing:-.005em}
+.rmeta{font-size:14px;color:var(--soft);margin:8px 0 14px}
+.rp dl,.mrows{display:grid;grid-template-columns:10.5em 1fr;border-top:1px solid var(--line);margin-bottom:14px}
+.rp dt,.mrows dt{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding:14px 16px 14px 0;border-bottom:1px solid var(--line)}
+.rp dd,.mrows dd{padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mrows{margin-bottom:0}
+.finds .fhead,.finds .frow{display:grid;grid-template-columns:1fr 1fr;gap:8px 36px}
+.finds .fhead{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.finds .frow{padding:18px 0;border-bottom:1px solid var(--line)}
+.finds .frow p:first-child{font:400 20px/1.35 var(--serif)}
+.finds .frow p:last-child{color:var(--soft);font-size:16px}
+.fnote{font-size:14px;color:var(--soft);margin-top:14px}
+.next{list-style:none;border-top:1px solid var(--line);margin:18px 0 0}
+.next li{padding:14px 0;border-bottom:1px solid var(--line);color:var(--soft)}
+.next strong{color:var(--ink);font-weight:600}
+#r-record .acc:first-of-type{border-top:0}
+@media (max-width:860px){.rs{grid-template-columns:1fr}.rs>h3{padding-top:0}}
+@media (max-width:620px){.areas,.finds .fhead,.finds .frow{grid-template-columns:1fr}.finds .fhead{display:none}.finds .frow p:last-child::before{content:"Why it matters: ";color:var(--ink);font-weight:500}.traj li{grid-template-columns:1fr}.rp dl,.mrows{grid-template-columns:1fr}.rp dt,.mrows dt{border-bottom:0;padding-bottom:0}.rp dd,.mrows dd{padding-top:4px}}
+
 /* Library */
 .ltools{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:16px}
 .search{position:relative}
@@ -415,46 +455,148 @@ mark{background:light-dark(#e9e9e5,#2c2c2c);color:inherit;padding:0 2px}
  </div>
 </section>
 
-<!-- Research and academic profile -->
+<!-- Research -->
 <section class="sec" id="research">
  <div class="wrap">
   <div class="head rv">
    <h2>Research</h2>
   </div>
-  <div class="rgrid">
-   <div class="rv">
-    <p class="lede" style="max-width:30ch">My research asks whether instruments built in Europe and the US measure children’s online risk well elsewhere, and which family practices reduce that risk.</p>
-    <p style="margin-top:22px;color:var(--soft)">The research case studies are under <a href="#dom-research">Selected work</a>; the records below support them.</p>
-   </div>
-   <div class="themes rv">
-    <div><strong>Parental mediation</strong><span>Parents’ strategies and children’s risk and positive use.</span></div>
-    <div><strong>Cross-cultural measurement</strong><span>Adapting Western online-risk scales for Asian contexts.</span></div>
-    <div><strong>Cyber-aggression and AI</strong><span>Behavioural frameworks for detecting and preventing harm among children.</span></div>
+
+  <div class="rs rv" id="r-philosophy">
+   <h3>Research philosophy and identity</h3>
+   <div class="rbody">
+    <p class="rq">How can we protect children from online harms without sacrificing the opportunities that digital technologies offer for learning, exploration, participation and development?</p>
+    <p>This question has guided my work since 2011. I study how children encounter online risks, how those risks can be classified into categories that are both theoretically grounded and empirically meaningful, and which individual, social and family factors protect children from them. Knowing what harm looks like, when it occurs and what reduces it is the foundation for prevention that does not simply mean taking children offline.</p>
+    <p>More recently I have carried these empirical foundations into computational research and responsible AI. I am exploring how a behavioural taxonomy of cyber-aggression, the dynamics of a conversation and the changing roles of those taking part could help to recognise harmful interactions early. The aim is to move beyond detecting offensive content after the event, towards anticipating when an exchange is escalating and responding in ways that suit its context.</p>
+    <p>Across this work I want to build an evidence-based understanding of children’s digital lives that can inform safer digital environments: environments that respect children’s agency and rights, and leave them room to thrive.</p>
    </div>
   </div>
-  <div class="plate rv">
-   <h3>Research record, 2011–2026</h3>
-   <div class="fig" role="img" aria-label="Timeline of research outputs and roles, 2011 to 2026"><svg id="tl"></svg></div>
-   <div class="legend" id="legend"></div>
+
+  <div class="rs rv" id="r-trajectory">
+   <h3>Research trajectory</h3>
+   <div class="rbody">
+    <ol class="traj">
+     <li><span class="ty">2011–2015</span><div><h4>Understanding how children encounter harm</h4><p>School-based survey fieldwork in Malaysia asked children aged 9 to 16, and their parents, what children actually meet online and what follows. Starting from children’s own reports rather than adult assumptions set the direction for what came next.</p><span class="st done">Completed</span></div></li>
+     <li><span class="ty">2011–2016</span><div><h4>Classifying and measuring risk</h4><p>Those reports had to be measured with instruments designed in Europe and the United States. Testing whether they held for Malaysian children led to the adaptation and validation of a 39-item risk scale, and later to a co-authored Asian classification of children’s cyber risks.</p><span class="st done">Completed</span></div></li>
+     <li><span class="ty">2011–2018</span><div><h4>Explaining protection</h4><p>With risk measured reliably, the question became what reduces it. I brought parental mediation, protection motivation and health belief models together into one model of online protection and tested it on matched child and parent data.</p><span class="st done">Completed</span></div></li>
+     <li><span class="ty">2014–2023</span><div><h4>Parental mediation and digital parenting</h4><p>Because family practices mattered, I followed parental mediation into gaming, screen time and children’s positive use of the internet with colleagues in Malaysia, the UK and Iran, and wrote <em>DigiParenting</em> (2023) to carry the evidence to parents.</p><span class="st done">Published</span></div></li>
+     <li><span class="ty">2023–2026</span><div><h4>From categories to computation</h4><p>Classifying risk raised a new question: could a behavioural description of cyber-aggression guide automated detection? I developed a two-layer taxonomy, recording what an aggressive act does and the role each participant plays, and tested its feasibility on two public corpora.</p><span class="st dev">Exploratory</span></div></li>
+     <li><span class="ty">Next</span><div><h4>Anticipating and preventing harm</h4><p>Aggression builds through exchanges in which roles shift. The next stage asks whether conversational dynamics and changing participant roles can act as early-warning signals, and how context-sensitive interventions could respond before harm escalates.</p><span class="st plan">Proposed</span></div></li>
+    </ol>
+    <div class="plate">
+     <h4 class="ph">Outputs and roles, 2011–2026</h4>
+     <div class="fig" role="img" aria-label="Timeline of research outputs and roles, 2011 to 2026"><svg id="tl"></svg></div>
+     <div class="legend" id="legend"></div>
+    </div>
+   </div>
   </div>
-  <details class="acc"><summary><b>Research methods</b><span>Design, analysis, qualitative work and research with children</span></summary>
-   <div class="in" style="max-width:none"><div class="themes two-col">
-    <div><strong>Design and measurement</strong><span>Survey design, parallel child and parent questionnaires, multi-site stratified sampling, pilot studies, cross-cultural adaptation, reliability and validity testing.</span></div>
-    <div><strong>Quantitative analysis</strong><span>EFA, CFA, CB-SEM and PLS-SEM, mediation and moderation, bootstrapping, regression, ANOVA. SPSS, AMOS, SmartPLS.</span></div>
-    <div><strong>Qualitative and mixed</strong><span>Semi-structured and expert interviews, thematic and content analysis, ATLAS.ti.</span></div>
-    <div><strong>Research with children</strong><span>Ministry and state education approvals, parental consent, school negotiation and in-class questionnaire administration.</span></div>
-   </div></div>
-  </details>
-  <details class="acc"><summary><b>Education</b><span>PhD, MA and BA in communication</span></summary>
-   <div class="in"><ul class="dl">
-    <li><span class="d">2011–2015</span><span><b>PhD, Mass Communication</b>Universiti Putra Malaysia. Thesis: An integrated model to reduce online risks for children.</span></li>
-    <li><span class="d">2007–2010</span><span><b>MA, Organisational Communication</b>Universiti Putra Malaysia</span></li>
-    <li><span class="d"></span><span><b>BA, Communication</b>Azad University, Tehran</span></li>
-   </ul></div>
-  </details>
-  <details class="acc"><summary><b>Peer review</b><span>International journals since 2014</span></summary>
-   <div class="in" style="max-width:none"><p>Reviewer for the journals below, and conference sub-reviewer for the University of Science and Culture, Tehran (2015).</p><div class="journals" id="journals"></div></div>
-  </details>
+
+  <div class="rs rv" id="r-areas">
+   <h3>Research areas</h3>
+   <div class="rbody">
+    <ul class="areas">
+     <li><strong>Children’s online risks and harms</strong><span>What children encounter online, how often, and with what consequences.</span></li>
+     <li><strong>Risk classification and cross-cultural measurement</strong><span>Categories and instruments that remain valid outside the countries where they were designed.</span></li>
+     <li><strong>Protective mechanisms and digital parenting</strong><span>The individual, social and family factors that reduce risk, including parental mediation.</span></li>
+     <li><strong>Cyber-aggression</strong><span>Behavioural taxonomies of aggressive acts and of the roles of those involved.</span></li>
+     <li><strong>Responsible AI for child online safety</strong><span>Detection and prevention that rest on reliable evidence and respect children’s rights.</span></li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="rs rv" id="r-projects">
+   <h3>Selected research projects and contributions</h3>
+   <div class="rbody">
+    <article class="rp">
+     <h4>Benefits and Risks of the Internet among Malaysian Children and Adolescents</h4>
+     <p class="rmeta">Universiti Putra Malaysia · Research University Grant Scheme · RM 100,000 · 2012–2015, with the doctoral study 2011–2015</p>
+     <dl>
+      <dt>The programme</dt><dd>A multi-site survey of 1,200 schoolchildren aged 9 to 16 in eight schools across two districts of Selangor, examining both the benefits and the risks of their internet use.</dd>
+      <dt>My contribution</dt><dd>I originated the research idea and wrote the funding proposal. As a research group member appointed by the principal investigator, I coordinated a team of five researchers through ministry and school approvals, parental consent and classroom fieldwork.</dd>
+      <dt>The doctoral study</dt><dd>My PhD was an integral part of the programme, not a separate study. Its analytical sample of 420 matched child–parent pairs was used to examine risk exposure and protective mechanisms, through cross-cultural validation of the risk scale and an integrated protection model tested with PLS-SEM. Thesis: <em>An integrated model to reduce online risks for children</em> (2015).</dd>
+      <dt>Outputs</dt><dd><em>Child Indicators Research</em> (2016) and <em>Sexuality &amp; Culture</em> (2018); related co-authored papers in <em>Procedia – Social and Behavioral Sciences</em> (2014) and <em>Intellectual Discourse</em> (2023).</dd>
+     </dl>
+     <span class="st done">Completed</span>
+    </article>
+    <article class="rp">
+     <h4>Parental mediation and digital parenting</h4>
+     <p class="rmeta">Collaborative studies and a book for parents · 2014–2023</p>
+     <dl>
+      <dt>Focus</dt><dd>How parents shape children’s and adolescents’ gaming, screen time and positive use of the internet, and how that evidence can reach parents.</dd>
+      <dt>My contribution</dt><dd>Author or co-author of studies and reviews with colleagues in Malaysia, the UK and Iran; author of <em>DigiParenting</em>; co-organiser and chair of a public session at <em>Be Safe; Go Online</em>, Universiti Putra Malaysia (2014).</dd>
+      <dt>Outputs</dt><dd><em>International Journal of Mental Health and Addiction</em> (2015), <em>Journal of Language and Communication</em> (2014), <em>Life Science Journal</em> (2014), <em>Education and Health</em> (2016); <em>DigiParenting: Navigating online risks for children</em> (Writat, 2023).</dd>
+     </dl>
+     <span class="st done">Published</span>
+    </article>
+    <article class="rp">
+     <h4>CySerenity: behavioural classification of cyber-aggression</h4>
+     <p class="rmeta">Independent research · 2023 to now</p>
+     <dl>
+      <dt>Question</dt><dd>Can a behaviourally grounded description of cyber-aggression among children support automated text classification?</dd>
+      <dt>My contribution</dt><dd>Developed a two-layer taxonomy: the type of aggressive behaviour, after Willard, and each participant’s involvement, after the participant-role tradition associated with Salmivalli. Set agreement and performance thresholds before any results were seen, and directed the AI-assisted build of an end-to-end feasibility pipeline.</dd>
+      <dt>Feasibility study</dt><dd>Two public corpora, Formspring (English) and OffendES (Spanish). Message-level units, three-annotator reliability checks, author-level stratified splits, a TF-IDF and linear SVM baseline and a lightly fine-tuned XLM-RoBERTa, evaluated by macro-F1 with bootstrap confidence intervals.</dd>
+      <dt>Outputs</dt><dd>A research-plan preprint (Zenodo, v1, May 2026) and reference code (v2, August 2026).</dd>
+     </dl>
+     <span class="st dev">Exploratory · no validated model</span>
+    </article>
+   </div>
+  </div>
+
+  <div class="rs rv" id="r-methods">
+   <h3>Methodological expertise</h3>
+   <div class="rbody">
+    <dl class="mrows">
+     <dt>Design and measurement</dt><dd>Survey design, parallel child and parent questionnaires, multi-site stratified sampling, pilot studies, cross-cultural adaptation, reliability and validity testing.</dd>
+     <dt>Quantitative analysis</dt><dd>EFA, CFA, CB-SEM and PLS-SEM, mediation and moderation, bootstrapping, regression, ANOVA. SPSS, AMOS, SmartPLS.</dd>
+     <dt>Qualitative and mixed methods</dt><dd>Semi-structured and expert interviews, thematic and content analysis, ATLAS.ti.</dd>
+     <dt>Research with children</dt><dd>Ministry and state education approvals, parental consent, school negotiation and in-class questionnaire administration.</dd>
+     <dt>Computational evaluation</dt><dd>Annotation schemes and inter-annotator reliability (Krippendorff’s alpha), thresholds fixed in advance, author-level data splits, macro-F1 with bootstrap confidence intervals, linear and transformer baselines. Built in Python with AI coding assistance.</dd>
+    </dl>
+   </div>
+  </div>
+
+  <div class="rs rv" id="r-findings">
+   <h3>Research findings and policy relevance</h3>
+   <div class="rbody">
+    <div class="finds">
+     <div class="fhead" aria-hidden="true"><span>What the research found</span><span>Why it matters</span></div>
+     <div class="frow"><p>When online-risk measures designed in Europe and the United States were adapted and validated for Malaysian children, the prevalence of risks differed from European and US findings.</p><p>Instruments should be validated locally before they are used to compare countries or to set protection priorities.</p></div>
+     <div class="frow"><p>Parental mediation, perceived severity of risk and self-efficacy were each associated with lower reported risk.</p><p>Protection works partly through family communication and children’s own judgement, which supports approaches that build both, alongside rules and filters.</p></div>
+     <div class="frow"><p>Higher digital literacy was associated with higher reported risk.</p><p>Digital skills widen exposure as well as opportunity, so safety education should develop alongside them rather than assume that skilled children are safe.</p></div>
+     <div class="frow"><p>The original crowd labels for the Formspring cyberbullying corpus reached a Krippendorff’s alpha of about 0.41, below the 0.70 threshold, and baseline classifiers reached macro-F1 of 0.577 and 0.576, below the 0.70 bar set in advance.</p><p>Automated safety tools trained on unreliable labels may misjudge harm. Reliable annotation and evaluation criteria fixed before testing should come before any deployment.</p></div>
+     <p class="fnote">The survey findings are cross-sectional associations, not causal effects. The computational results come from an exploratory feasibility study, not a validated model.</p>
+    </div>
+   </div>
+  </div>
+
+  <div class="rs rv" id="r-direction">
+   <h3>Current research direction</h3>
+   <div class="rbody">
+    <p>My current work moves from classifying harm towards anticipating and preventing it. The feasibility study showed that the methods run end to end on real data, and also why legacy labels cannot simply be reused. The next stage, proposed and subject to funding, has three parts.</p>
+    <ul class="next">
+     <li><strong>Reliable annotation.</strong> Re-annotating the corpora with trained annotators against the two-layer taxonomy, to reach the agreement threshold the existing labels missed.</li>
+     <li><strong>Escalation and roles.</strong> Analysing whole exchanges rather than single messages, to test whether shifts in participant roles and in the course of a conversation can signal that harm is escalating.</li>
+     <li><strong>Context-sensitive prevention.</strong> Designing and evaluating preventive responses with children, parents and schools, with children’s rights and privacy considered from the outset.</li>
+    </ul>
+    <p class="fnote">These steps are planned, not completed. No validated model or intervention is claimed.</p>
+   </div>
+  </div>
+
+  <div class="rs rv" id="r-record">
+   <h3>Academic record</h3>
+   <div class="rbody">
+    <details class="acc"><summary><b>Education</b><span>PhD, MA and BA in communication</span></summary>
+     <div class="in"><ul class="dl">
+      <li><span class="d">2011–2015</span><span><b>PhD, Mass Communication</b>Universiti Putra Malaysia. Thesis: An integrated model to reduce online risks for children.</span></li>
+      <li><span class="d">2007–2010</span><span><b>MA, Organisational Communication</b>Universiti Putra Malaysia</span></li>
+      <li><span class="d"></span><span><b>BA, Communication</b>Azad University, Tehran</span></li>
+     </ul></div>
+    </details>
+    <details class="acc"><summary><b>Peer review</b><span>International journals since 2014</span></summary>
+     <div class="in" style="max-width:none"><p>Reviewer for the journals below, and conference sub-reviewer for the University of Science and Culture, Tehran (2015).</p><div class="journals" id="journals"></div></div>
+    </details>
+   </div>
+  </div>
  </div>
 </section>
 
