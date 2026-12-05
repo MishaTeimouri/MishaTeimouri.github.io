@@ -805,3 +805,49 @@ section,footer{scroll-margin-top:calc(var(--hdr) + 12px)}
 .ci-t{position:absolute;left:calc(var(--p) * 100%);transform:translateX(-50%);font-size:12px;font-variant-numeric:tabular-nums}
 .ci-t:first-child{transform:none}.ci-t:last-child{transform:translateX(-100%)}
 @media (max-width:620px){.hb{--lw:0px;--gap:0px}.hb-row{grid-template-columns:1fr;gap:4px}.hb-lab{text-align:left;font-size:13px}}
+
+/* ===== Round 5 overrides ===== */
+/* Home: portrait on the left, no frame line */
+.hgrid:has(.portrait){grid-template-columns:minmax(0,1fr) 1.55fr}
+.hero .portrait{justify-self:start;padding:0}
+.portrait::before{display:none}
+@media (max-width:860px){.hero .portrait{justify-self:start}}
+/* About: single column now the portrait is gone */
+.about-one .lede{max-width:24ch}
+.about-one .abody{max-width:68ch}
+/* Justified long-form paragraphs */
+.rstmt p,.rbody p,.abody p,.talk p,.cr-p,.cr-sum p,.cr-data{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.tsum-lead,.tq p,.cr-lead,.exq{text-align:left}
+/* Contact: plain links, no panel background */
+.cpanel{background:none;color:var(--ink);padding:0;border-top:1px solid var(--ink);padding-top:clamp(18px,2.4vw,28px)}
+.cpanel .reach span{color:var(--soft)}
+.cpanel a{color:var(--ink)}
+/* Current Research: visual first screen */
+.cr-hgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.cr-jump{margin-top:18px}
+.cr-jump a{color:var(--ink);font-weight:500;text-underline-offset:4px}
+.hv{border:1px solid var(--line);padding:clamp(18px,2.4vw,28px);background:var(--tint)}
+.hv-msg{font:400 clamp(20px,1.9vw,26px)/1.25 var(--serif);margin:0 0 18px}
+.hv-lanes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hv-lane{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px dashed var(--soft);background:var(--bg)}
+.hv-lane.on{border:1.5px solid var(--ink)}
+.hv-k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.hv-step{font-size:14px;color:var(--soft);padding-left:14px;position:relative}
+.hv-step::before{content:"↓";position:absolute;left:0;top:0;font-size:12px}
+.hv-lane.on .hv-step{color:var(--ink)}
+.hv-out{display:flex;flex-direction:column;gap:6px;margin-top:4px;font:400 20px/1.2 var(--serif)}
+.hv-out.miss{color:var(--soft)}
+.hv-meter{display:flex;gap:4px}
+.hv-meter i{display:block;flex:1;height:8px;border:1px solid var(--ink)}
+.hv-meter i.f{background:var(--ink)}
+.cr-data{font-size:14px;color:var(--soft);max-width:none;margin:-8px 0 clamp(28px,3.5vw,44px);padding:12px 16px;border-left:2px solid var(--ink)}
+.cr-data a{color:var(--ink);text-underline-offset:3px}
+@media (max-width:900px){.cr-hgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.hv-lanes{grid-template-columns:1fr}}
+/* Library: the featured block fits the first screen */
+body[data-page=library] .phead{padding:clamp(22px,3vw,40px) 0 clamp(14px,1.8vw,22px)}
+body[data-page=library] .phead h1{margin-bottom:8px}
+body[data-page=library] .shelf-sec{padding-top:clamp(20px,2.6vw,32px)}
+.shelf{grid-template-columns:minmax(120px,170px) 1fr}
+.shelf .sub-h{font-size:clamp(26px,2.6vw,34px)}
+.evo-stage p,.rbody .card p,.rbody li p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
