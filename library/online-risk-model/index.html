@@ -176,6 +176,13 @@ $('pm-play').onclick=function(){if(playing){stop();go('final',0);}else play();};
 apply();
 })();
     </script>
+    <script>
+(function(){var sc=document.querySelector('.pm-diagram .pm-scroll');if(!sc)return;
+function centre(){if(sc.scrollWidth<=sc.clientWidth+4)return;var hl=document.querySelectorAll('#pm-svg .node.hl rect');if(!hl.length){sc.scrollTo({left:0,behavior:'smooth'});return;}
+var box=sc.getBoundingClientRect(),l=1e9,r=-1e9;hl.forEach(function(n){var b=n.getBoundingClientRect();l=Math.min(l,b.left);r=Math.max(r,b.right);});
+var mid=(l+r)/2-box.left+sc.scrollLeft;sc.scrollTo({left:Math.max(0,mid-sc.clientWidth/2),behavior:'smooth'});}
+document.querySelectorAll('.pm-controls button').forEach(function(b){b.addEventListener('click',function(){setTimeout(centre,60);});});})();
+    </script>
  </div>
 </section>
 </main>

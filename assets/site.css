@@ -855,3 +855,43 @@ body[data-page=library] .shelf-sec{padding-top:clamp(20px,2.6vw,32px)}
 .mref{color:var(--soft);font-size:14px;max-width:80ch;margin-top:14px}.mref a{color:var(--ink)}
 body[data-page=library] .pm{margin-top:0}
 .mlede{color:var(--soft);font-size:clamp(17px,1.4vw,19px);line-height:1.55;max-width:70ch;margin-top:12px}
+/* model page: diagram and explanation side by side so a click never sends the reader scrolling */
+@media (min-width:1100px){
+ .pm-stage{grid-template-columns:minmax(0,1fr) 340px;align-items:stretch}
+ .pm-panel{padding:18px 20px;font-size:14.5px;min-height:0}
+ .pm-panel .h{font-size:22px}
+ .pm-panel .big{font-size:38px}
+ .pm-panel dl{gap:4px 12px;margin-bottom:10px}
+}
+.pm-panel dl{max-width:none}
+@media (max-width:1099px){.pm-panel{min-height:0}}
+@media (max-width:1099px){.pm-panel{order:-1}.pm-stage{gap:12px}}
+/* UX review: phone hero = small photo beside the name, statement and buttons full width below */
+@media (max-width:620px){
+ .hgrid:has(.portrait){grid-template-columns:104px minmax(0,1fr);column-gap:18px;row-gap:0;align-items:end}
+ .hgrid:has(.portrait)>div{display:contents}
+ .hero .portrait{grid-column:1;grid-row:1/4;max-width:104px;padding:0;align-self:end;margin-bottom:6px}
+ .hgrid:has(.portrait) .eyebrow,.hgrid:has(.portrait) h1,.hgrid:has(.portrait) .cred{grid-column:2}
+ .hgrid:has(.portrait) .eyebrow{font-size:11px;margin-bottom:6px}
+ .hgrid:has(.portrait) h1{font-size:clamp(40px,12vw,54px)}
+ .hgrid:has(.portrait) .cred{font-size:17px;margin:4px 0 6px}
+ .hgrid:has(.portrait) .role,.hgrid:has(.portrait) .cta{grid-column:1/-1}
+ .hgrid:has(.portrait) .role{margin-top:22px;font-size:19px}
+ .hgrid:has(.portrait) .cta{flex-wrap:wrap}
+}
+/* justified text only where lines are long enough; no automatic hyphenation */
+.rstmt p,.rbody p,.abody p,.talk p,.cr-p,.cr-sum p,.cr-data,.lede,.about-one p{hyphens:manual;-webkit-hyphens:manual}
+@media (max-width:760px){.rstmt p,.rbody p,.abody p,.talk p,.cr-p,.cr-sum p,.cr-data{text-align:left}}
+/* Explore cards: a labelled link rather than a bare arrow */
+.xcard .ar{font-size:15px;font-weight:500;display:inline-flex;gap:6px;align-items:center}
+.xcard .ar::before{content:"Open"}
+@media (max-width:560px){.xcard{padding:18px 0 20px;gap:6px}.xcard .ar{padding-top:4px}}
+/* Library: model card with two clear actions; phone shelf stacks */
+.tmodel .go2{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:8px}
+.tmodel .tlink{font-size:15px;color:var(--ink)}
+.jump{margin-top:14px;font-size:15px}.jump a{color:var(--ink)}
+@media (max-width:620px){
+ .shelf{grid-template-columns:1fr;gap:18px}
+ .shelf .cover{max-width:132px}
+ .sel{grid-template-columns:1fr}
+}
