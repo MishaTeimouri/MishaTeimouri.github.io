@@ -72,8 +72,8 @@ const P=[
 ['p',2014,'Omar, S. Z., Daud, A., Hassan, M. S., Bolong, J., & Teimmouri, M.','Children internet usage: Opportunities for self-development','Procedia – Social and Behavioral Sciences, 155, 75–80','10.1016/j.sbspro.2014.10.259'],
 ['c',2014,'Benrazavi, S. R., & Teimouri, M.','The application of parental mediation model on online game addiction among adolescents: A conceptual review','4th International Conference on Advances in Social Sciences, Kuala Lumpur',''],
 ['c',2014,'Teimouri, M., Hassan, S., Adzharuddin, N. A., & Bolong, J.','Online risks to children','Be Safe; Go Online, Universiti Putra Malaysia',''],
-['c',2026,'Teimouri, M.','Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran','Talk, Digital Futures for Children centre, London School of Economics and Political Science, 19 November 2026',''],
-['c',2026,'Teimouri, M.','CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier','Research briefing to Ofcom’s Online Safety Technology team (online), October 2026',''],
+['c',2026,'Teimouri, M.','Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran','Talk to the research team of the Digital Futures for Children (DFC) centre, London School of Economics and Political Science, 19 November 2026',''],
+['c',2026,'Teimouri, M.','CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier','Online presentation to Ofcom’s academic engagement team, October 2026',''],
 ['c',2014,'Teimouri, M.','Application of an expectancy-value approach toward child online risk','International Conference on Institutionalization of Child Rights in the Digital Future, Istanbul University',''],
 ['c',2014,'Teimouri, M., & Hassan, S.','What is upsetting our children online?','International Conference on Communication and Media, Langkawi',''],
 ['c',2013,'Teimouri, M., Hassan, S., Adzharuddin, A., Bolong, J., Daud, A., & Omar, Z.','Parental mediation model and online child risk: Cyberbullying, game addiction, and pornography','MENTION13, Universiti Kebangsaan Malaysia',''],
@@ -98,7 +98,7 @@ const ACC={
  '10.1007/s12187-015-9316-4':{acc:'Subscription',req:1},
  '10.1007/s11469-015-9561-2':{acc:'Subscription',req:1}
 };
-const TALKS={'Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran':{acc:'Talk · summary online',sum:'../talks/whose-child-is-it/',sumL:'Read the talk summary'},'CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier':{acc:'Research briefing',sum:'../current-research/',sumL:'About CySerenity'}};
+const TALKS={'Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran':{acc:'Talk · summary online',sum:'../talks/whose-child-is-it/',sumL:'Read the talk summary'},'CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier':{acc:'Online presentation',sum:'../current-research/',sumL:'About CySerenity'}};
 const accFor=p=>ACC[p.d]||TALKS[p.t]||(p.k==='b'?{acc:'Print book'}:p.k==='c'?{acc:'Conference presentation'}:{acc:'No online copy linked',req:1});
 const EMAIL='misha.teimoury@gmail.com';
 const ROLES=[['PhD, UPM',2011,2015.6],['RUGS grant',2012.7,2015.25],['Lecturing, Tehran',2016.7,2022.5],['CySerenity research',2023,2026.95]];
