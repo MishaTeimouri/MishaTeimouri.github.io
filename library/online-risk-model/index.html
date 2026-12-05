@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integrated model of children’s online risk · Misha Teimouri</title>
+<meta name="description" content="Interactive path model of children’s online risk, tested with PLS-SEM on 420 child–parent pairs (Teimouri et al., 2018, Sexuality & Culture).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="library">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <div class="wrap">
+  <a class="mark" href="../../">Misha Teimouri</a>
+  <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><i aria-hidden="true"></i></button>
+  <nav id="nav" aria-label="Main"><a href="../../">Home</a><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../current-research/">Current Research</a><a href="../../work/">Selected Work</a><a href="../../expertise/">Expertise</a><a href="../../library/" aria-current="page">Library</a><a href="../../contact/">Contact</a></nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="phead">
+ <div class="wrap">
+  <p class="crumb"><a href="../">Research Library</a></p>
+  <h1>Integrated model of children’s online risk</h1>
+  <p class="mlede">From the proposed model to the tested one: PLS-SEM on 420 matched child–parent pairs in Selangor, Malaysia. Switch between the initial and final model, then follow digital literacy as a direct effect, as a mediator and through its indirect effect.</p>
+  <p class="mref">Teimouri, M., Benrazavi, S. R., Griffiths, M. D., &amp; Hassan, M. S. (2018). A model of online protection to reduce children’s online risk exposure: Empirical evidence from Asia. <em>Sexuality &amp; Culture, 22</em>(4), 1205–1229. <a href="https://doi.org/10.1007/s12119-018-9522-6">doi.org/10.1007/s12119-018-9522-6</a></p>
+ </div>
+</section>
+<section class="sec tight">
+ <div class="wrap">
+    <div class="pm" id="pm">
+     <div class="pm-controls">
+      <div class="pm-seg" role="group" aria-label="Model"><span class="pm-sl">Model</span><button type="button" id="pm-m-initial">Initial</button><button type="button" id="pm-m-final">Final</button></div>
+      <div class="pm-seg" role="group" aria-label="Digital literacy focus"><span class="pm-sl">Digital literacy</span><button type="button" id="pm-f-1">Direct effect</button><button type="button" id="pm-f-2">As mediator</button><button type="button" id="pm-f-3">Indirect effect</button></div>
+      <button type="button" id="pm-play" class="pm-play">Play animation</button>
+     </div>
+     <div class="pm-stage">
+      <div class="pm-diagram">
+       <p class="pm-hint" aria-hidden="true">Swipe sideways to see the full model →</p>
+       <div class="pm-scroll"><svg id="pm-svg" viewBox="0 0 1040 500" role="img" aria-label="Path diagram of the integrated model of children’s online risk"></svg></div>
+       <div class="pm-legend" id="pm-legend">
+        <span><i class="pm-sw"></i>Negative path (lowers risk)</span>
+        <span><i class="pm-sw r"></i>Positive path (raises risk)</span>
+        <span><i class="pm-sw n"></i>Not significant</span>
+        <span>Line thickness follows β. * p &lt; .05</span>
+       </div>
+      </div>
+      <aside class="pm-panel" id="pm-panel" aria-live="polite"></aside>
+     </div>
+     <details class="acc pm-acc"><summary><b>All paths in the final model</b><span>β, standard error, t, p, confidence interval and effect size</span></summary>
+      <div class="in" style="max-width:none">
+       <div class="pm-scroll"><table class="pm-tbl" id="pm-tbl"></table></div>
+       <p class="fnote">Bootstrapped in SmartPLS 3.2.1. R² for online risk to children = 0.24. Effect size benchmarks: f² of 0.02 small, 0.15 medium, 0.35 large (Hair et al., 2014). Source: Teimouri (2015), Figures 2.1 and 4.5, Tables 4.10 to 4.12. Cross-sectional associations, not causal effects.</p>
+      </div>
+     </details>
+    </div>
+    <script>
+(function(){
+var NS='http://www.w3.org/2000/svg',$=function(i){return document.getElementById(i)};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+var svg=$('pm-svg');
+var NODES={
+ pm:{x:40,y:24,w:250,h:78,lines:[['t','Parental mediation'],['s','technical · monitoring · restrictive'],['s','active use · active safety']]},
+ se:{x:40,y:120,w:250,h:48,lines:[['t','Internet self-efficacy']]},
+ sev:{x:40,y:262,w:250,h:58,lines:[['t','Perceived severity'],['t','of online risk']]},
+ sus:{x:40,y:352,w:250,h:58,lines:[['t','Perceived susceptibility'],['t','to online risk']]},
+ priv:{x:440,y:196,w:200,h:52,lines:[['t','Online privacy concern']]},
+ dl:{x:440,y:424,w:200,h:52,lines:[['t','Digital literacy']]},
+ risk:{x:790,y:90,w:220,h:330,lines:[['t','Online risk to children'],['s','Unwanted exposure to pornography'],['s','Risky sexual online behaviour'],['s','Sexting'],['s','Bullying'],['s','Potentially harmful'],['s','user-generated content'],['s','Personal data misuse']]}
+};
+var EDGES=[
+ {id:'pm_risk',name:'Parental mediation → online risk',a:[290,63],b:[790,135],lt:.5,beta:-0.15,se:'0.05',t:'3.21',p:'< .05',ci:'−0.23 to −0.07',f2:'0.03',sig:true},
+ {id:'sev_risk',name:'Perceived severity → online risk',a:[290,291],b:[790,291],lt:.62,beta:-0.16,se:'0.04',t:'3.90',p:'< .05',ci:'−0.24 to −0.08',f2:'0.02',sig:true},
+ {id:'sus_risk',name:'Perceived susceptibility → online risk',a:[290,381],b:[790,340],lt:.62,beta:0.04,se:'0.03',t:'1.34',p:'.20',ci:'0.00 to 0.13',f2:'0.00',sig:false},
+ {id:'dl_risk',name:'Digital literacy → online risk',a:[640,446],b:[790,392],lt:.5,beta:0.47,se:'0.04',t:'11.19',p:'< .05',ci:'0.39 to 0.56',f2:'0.22',sig:true},
+ {id:'se_risk',name:'Internet self-efficacy → online risk',a:[290,144],b:[790,178],lt:.5,beta:-0.07,se:'0.03',t:'2.11',p:'< .05',ci:'−0.14 to −0.01',f2:'0.00',sig:true},
+ {id:'priv_risk',name:'Online privacy concern → online risk',a:[640,222],b:[790,232],lt:.5,beta:0,se:'0.02',t:'0.15',p:'.80',ci:'−0.09 to 0.00',f2:'0.00',sig:false},
+ {id:'sev_dl',name:'Perceived severity → digital literacy',a:[290,308],b:[440,438],lt:.62,beta:0.20,se:'0.05',t:'4.07',p:'< .05',ci:'0.10 to 0.30',f2:'',sig:true},
+ {id:'sev_priv',name:'Perceived severity → online privacy concern',a:[290,276],b:[440,232],lt:.5,beta:0.33,se:'0.05',t:'6.11',p:'< .05',ci:'0.22 to 0.44',f2:'',sig:true},
+ {id:'sus_dl',name:'Perceived susceptibility → digital literacy',a:[290,396],b:[440,456],lt:.5,beta:0,se:'0.03',t:'0.04',p:'.90',ci:'−0.12 to 0.00',f2:'',sig:false},
+ {id:'sus_priv',name:'Perceived susceptibility → online privacy concern',a:[290,366],b:[440,242],lt:.3,beta:0.10,se:'0.06',t:'1.79',p:'.10',ci:'0.01 to 0.21',f2:'',sig:false}
+];
+function fmt(b){var s=Math.abs(b).toFixed(2);return b>0?'+'+s:(b<0?'−'+s:s);}
+var gE=el('g',{},svg),gN=el('g',{},svg),gL=el('g',{},svg);
+EDGES.forEach(function(e){
+ e.line=el('line',{class:'edge plain',x1:e.a[0],y1:e.a[1]},gE);
+ e.head=el('polygon',{class:'head plain'},gE);
+ var dx=e.b[0]-e.a[0],dy=e.b[1]-e.a[1];e.len=Math.sqrt(dx*dx+dy*dy);e.u=[dx/e.len,dy/e.len];
+ var txt=fmt(e.beta)+(e.sig?'*':' n.s.'),w=txt.length*7.6+12,cx=e.a[0]+dx*e.lt,cy=e.a[1]+dy*e.lt;
+ e.lab=el('g',{class:'elabel hide'},gL);
+ el('rect',{x:cx-w/2,y:cy-11,width:w,height:22,rx:4},e.lab);
+ el('text',{x:cx,y:cy+4.5,'text-anchor':'middle'},e.lab).textContent=txt;
+});
+Object.keys(NODES).forEach(function(k){
+ var n=NODES[k];n.g=el('g',{class:'node'},gN);
+ el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:2},n.g);
+ var ts=n.lines.filter(function(l){return l[0]==='t'}).length,ss=n.lines.length-ts;
+ var block=ts*18+ss*17,y=k==='risk'?n.y+30:n.y+(n.h-block)/2+14;
+ n.texts=[];
+ n.lines.forEach(function(l,i){
+  var t=el('text',{class:l[0],x:n.x+n.w/2,y:y,'text-anchor':'middle'},n.g);t.textContent=l[1];n.texts.push(t);
+  y+=(l[0]==='t'?(n.lines[i+1]&&n.lines[i+1][0]==='s'?22:18):17);
+ });
+});
+var rk=NODES.risk,r2=el('g',{class:'r2 hide'},gN);
+el('line',{x1:rk.x+24,x2:rk.x+rk.w-24,y1:rk.y+218,y2:rk.y+218},r2);
+el('text',{class:'v',x:rk.x+rk.w/2,y:rk.y+264,'text-anchor':'middle'},r2).textContent='R² = 0.24';
+el('text',{class:'c',x:rk.x+rk.w/2,y:rk.y+286,'text-anchor':'middle'},r2).textContent='24% of variance explained';
+var rows='<thead><tr><th>Path</th><th>β</th><th>S.E.</th><th>t</th><th>p</th><th>95% CI</th><th>f²</th></tr></thead><tbody>';
+EDGES.forEach(function(e){
+ var c=e.sig?('sig '+(e.beta>0?'pos':'neg')):'nsg';
+ rows+='<tr><td>'+e.name+'</td><td class="'+c+'">'+fmt(e.beta)+(e.sig?'*':'')+'</td><td>'+e.se+'</td><td>'+e.t+'</td><td>'+(e.p.charAt(0)==='<'?e.p:e.p+' n.s.')+'</td><td>'+e.ci+'</td><td>'+(e.f2||'·')+'</td></tr>';
+});
+$('pm-tbl').innerHTML=rows+'</tbody>';
+var mode='final',focus=0,token=0,playing=false;
+var FOCUS={1:{e:['dl_risk'],n:['dl','risk']},2:{e:['sev_dl','sus_dl'],n:['sev','sus','dl']},3:{e:['sev_dl','dl_risk','sev_risk'],n:['sev','dl','risk']}};
+var PANEL={
+ initial:'<p class="k">Initial proposed model · Figure 2.1</p><p class="h">What the literature predicted</p><p>Three things were expected to lower a child’s exposure to online risk: parental mediation, the child’s own perception of online risk, and internet self-efficacy.</p><p>Perceived risk was also expected to work through two mediators, online safety concern and digital literacy.</p><p class="n">No coefficients yet. This is the conceptual framework before data collection.</p>',
+ final:'<p class="k">Final model · Figure 4.5</p><p class="h">What the data showed</p><div class="big">R² = 0.24</div><p>The predictors explain 24% of the variance in children’s online risk.</p><dl><dt>Sample</dt><dd>420 pairs</dd><dt>Significant direct paths</dt><dd>4 of 6</dd><dt>Largest effect</dt><dd>Digital literacy</dd></dl><p class="n">Three paths reduce risk as predicted. Digital literacy runs the other way.</p>',
+ 1:'<p class="k">Direct effect</p><p class="h">Digital literacy → online risk</p><div class="big risk">β = +0.47</div><dl><dt>t</dt><dd>11.19</dd><dt>p</dt><dd>&lt; .05</dd><dt>95% CI</dt><dd>0.39 to 0.56</dd><dt>Effect size f²</dt><dd>0.22 (medium)</dd></dl><p>More digitally literate children are more exposed to online risk. This is the strongest path in the model. The next largest effect size is 0.03.</p>',
+ 2:'<p class="k">Mediator</p><p class="h">What feeds digital literacy</p><p class="h3">Perceived severity → digital literacy</p><dl><dt>β</dt><dd>+0.20*</dd><dt>t</dt><dd>4.07</dd><dt>p</dt><dd>&lt; .05</dd><dt>95% CI</dt><dd>0.10 to 0.30</dd></dl><div class="sub"><p class="h3">Perceived susceptibility → digital literacy</p><dl><dt>β</dt><dd>0.00 n.s.</dd><dt>t</dt><dd>0.04</dd><dt>p</dt><dd>.90</dd></dl></div><p class="n">Children who rate online risks as more severe report higher digital literacy. Susceptibility does not move it.</p>',
+ 3:'<p class="k">Indirect effect</p><p class="h">Severity → risk, through digital literacy</p><dl><dt>Direct effect, no mediator</dt><dd>−0.11*</dd><dt>Indirect effect</dt><dd>−0.16*</dd><dt>VAF</dt><dd>0.59</dd><dt>Result</dt><dd>Partial mediation</dd></dl><p class="n">VAF = indirect ÷ (indirect + direct) = −0.16 ÷ (−0.16 + −0.11). Between 0.20 and 0.80 counts as partial mediation.</p><div class="sub"><p class="h3">Same test, online privacy concern</p><dl><dt>Indirect effect</dt><dd>−0.15*</dd><dt>VAF</dt><dd>0.58, partial</dd></dl></div><p class="n">Perceived susceptibility: no mediation through either construct. Values as reported in Table 4.12. The −0.16 on the direct arrow is the same path in the full model (Table 4.10).</p>'
+};
+function apply(){
+ var fin=mode==='final',f=fin?FOCUS[focus]:null;
+ EDGES.forEach(function(e){
+  var cls=!fin?'plain':(e.sig?(e.beta>0?'risk':'protect'):'ns');
+  var w=!fin?1.8:(e.sig?1.6+Math.abs(e.beta)*9:1.6),L=8+w*1.5,hw=L*.45;
+  var tip=e.b,bx=tip[0]-e.u[0]*L,by=tip[1]-e.u[1]*L,px=-e.u[1],py=e.u[0];
+  var dim=f&&f.e.indexOf(e.id)<0?' dim':'';
+  e.line.setAttribute('class','edge '+cls+dim);e.line.setAttribute('x2',tip[0]-e.u[0]*L*.9);e.line.setAttribute('y2',tip[1]-e.u[1]*L*.9);
+  e.line.style.strokeWidth=w;
+  if(!e.drawing)e.line.style.strokeDasharray=(fin&&!e.sig)?'6 6':'none';
+  e.head.setAttribute('class','head '+cls+dim);
+  e.head.setAttribute('points',tip[0]+','+tip[1]+' '+(bx+px*hw)+','+(by+py*hw)+' '+(bx-px*hw)+','+(by-py*hw));
+  e.lab.setAttribute('class','elabel '+cls+(fin?'':' hide')+dim);
+ });
+ Object.keys(NODES).forEach(function(k){var c='node';if(f){c+=f.n.indexOf(k)<0?' dim':' hl';}NODES[k].g.setAttribute('class',c);});
+ NODES.priv.texts[0].textContent=fin?'Online privacy concern':'Online safety concern';
+ r2.setAttribute('class','r2'+(fin?'':' hide'));
+ $('pm-legend').className='pm-legend'+(fin?'':' hide');
+ $('pm-panel').innerHTML=PANEL[fin?(focus||'final'):'initial'];
+ $('pm-m-initial').setAttribute('aria-pressed',String(!fin));
+ $('pm-m-final').setAttribute('aria-pressed',String(fin&&!focus));
+ [1,2,3].forEach(function(i){$('pm-f-'+i).setAttribute('aria-pressed',String(fin&&focus===i));});
+}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function drawIn(){
+ if(reduce)return;
+ EDGES.forEach(function(e,i){
+  e.drawing=true;var l=e.line;
+  l.style.transition='none';l.style.strokeDasharray=e.len;l.style.strokeDashoffset=e.len;
+  e.head.style.transition='none';e.head.style.opacity=0;
+  l.getBoundingClientRect();
+  l.style.transition='stroke-dashoffset .6s ease '+(i*.14)+'s';l.style.strokeDashoffset=0;
+  e.head.style.transition='opacity .25s ease '+(i*.14+.5)+'s';e.head.style.opacity=1;
+ });
+ var my=token;
+ setTimeout(function(){if(my!==token)return;endDraw();apply();},EDGES.length*140+800);
+}
+function endDraw(){EDGES.forEach(function(e){e.drawing=false;e.line.style.transition='';e.line.style.strokeDashoffset='';e.head.style.transition='';e.head.style.opacity='';});}
+function go(m,f,draw){token++;endDraw();mode=m;focus=f;apply();if(draw)drawIn();}
+function stop(){playing=false;$('pm-play').textContent='Play animation';}
+function play(){
+ playing=true;$('pm-play').textContent='Stop';
+ var seq=[['initial',0,3600,true],['final',0,4200],['final',1,5200],['final',2,5200],['final',3,6200],['final',0,0]],i=0;
+ (function next(){var s=seq[i++];go(s[0],s[1],s[3]);var my=token;if(!s[2]){stop();return;}setTimeout(function(){if(my===token&&playing)next();},s[2]);})();
+}
+$('pm-m-initial').onclick=function(){stop();go('initial',0,true);};
+$('pm-m-final').onclick=function(){stop();go('final',0);};
+[1,2,3].forEach(function(i){$('pm-f-'+i).onclick=function(){stop();go('final',i);};});
+$('pm-play').onclick=function(){if(playing){stop();go('final',0);}else play();};
+apply();
+})();
+    </script>
+ </div>
+</section>
+</main>
+<footer class="sitefoot">
+ <div class="wrap">
+  <div><a class="mark" href="../../">Misha Teimouri</a><p>Children’s digital wellbeing, online safety and responsible AI.</p></div>
+  <div class="fl"><a href="mailto:misha.teimoury@gmail.com">misha.teimoury@gmail.com</a><span class="profiles"><a href="https://www.linkedin.com/in/misha-teimouri/">LinkedIn</a><a href="https://www.researchgate.net/profile/Misha-Teimouri">ResearchGate</a><a href="https://orcid.org/0000-0001-7669-6196">ORCID</a></span></div>
+ </div>
+</footer>
+
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -851,3 +851,7 @@ body[data-page=library] .shelf-sec{padding-top:clamp(20px,2.6vw,32px)}
 .shelf{grid-template-columns:minmax(120px,170px) 1fr}
 .shelf .sub-h{font-size:clamp(26px,2.6vw,34px)}
 .evo-stage p,.rbody .card p,.rbody li p{text-align:left;hyphens:manual;-webkit-hyphens:manual}
+.crumb{font-size:14px;margin:0 0 10px}.crumb a{color:var(--soft)}.crumb a::before{content:"← "}
+.mref{color:var(--soft);font-size:14px;max-width:80ch;margin-top:14px}.mref a{color:var(--ink)}
+body[data-page=library] .pm{margin-top:0}
+.mlede{color:var(--soft);font-size:clamp(17px,1.4vw,19px);line-height:1.55;max-width:70ch;margin-top:12px}
