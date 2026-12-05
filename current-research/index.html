@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Current Research: CySerenity · Misha Teimouri</title>
+<meta name="description" content="CySerenity: a research proposal and working prototype for detecting children’s cyber-aggression earlier.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="models">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+ <div class="wrap">
+  <a class="mark" href="../">Misha Teimouri</a>
+  <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span>Menu</span><i aria-hidden="true"></i></button>
+  <nav id="nav" aria-label="Main"><a href="../">Home</a><a href="../about/">About</a><a href="../research/">Research</a><a href="../current-research/" aria-current="page">Current Research</a><a href="../work/">Selected Work</a><a href="../expertise/">Expertise</a><a href="../library/">Library</a><a href="../contact/">Contact</a></nav>
+ </div>
+</header>
+<main id="main" tabindex="-1">
+<section class="phead">
+ <div class="wrap">
+  <h1>My Current Research</h1>
+  <p class="pintro"><b>CySerenity</b> is my research proposal to detect children’s cyber-aggression earlier, by teaching a machine how aggression behaves rather than which words it uses. Below: the proposal, the working prototype, and where I have presented it.</p>
+ </div>
+</section>
+<section class="sec tight cr" id="proposal">
+ <div class="wrap cr-grid">
+  <div>
+   <p class="kicker">The proposal</p>
+   <h2 class="sub-h">Understand the behaviour, then teach the machine</h2>
+   <span class="st plan">Proposal · subject to funding</span>
+   <p class="cr-lead">Most tools that flag harm online look for bad words. A child being pushed out of a group chat often meets none. Today a child flagged as high risk cannot be told which kind of aggression put them there.</p>
+   <p class="cr-p">Under the UK’s Online Safety Act, bullying is priority content harmful to children, yet much of it is legal, depends on context and carries no harmful words. CySerenity asks one question: does a classifier built on children’s behaviour catch harm that keyword systems miss?</p>
+  </div>
+  <ol class="steps" aria-label="The five steps of CySerenity">
+   <li><b>Understand</b><span>Map how cyber-aggression actually behaves: what kind it is, and what role each child plays.</span></li>
+   <li><b>Validate</b><span>Test the behavioural model with children and experts.</span></li>
+   <li><b>Train</b><span>Teach the model on behaviour, not just words.</span></li>
+   <li><b>Detect</b><span>Flag risk earlier, before harm settles.</span></li>
+   <li><b>Deliver</b><span>Put the results in the hands of parents and teachers.</span></li>
+  </ol>
+ </div>
+</section>
+<section class="sec cr" id="prototype">
+ <div class="wrap">
+  <div class="cr-head">
+   <p class="kicker">The prototype</p>
+   <h2 class="sub-h">A working pipeline, run on real data</h2>
+   <span class="st dev">Proof of concept · not validated</span>
+  </div>
+  <div class="facts">
+   <div><b>2</b><span>public corpora: Formspring (English) and OffendES (Spanish)</span></div>
+   <div><b>α ≈ .41</b><span>agreement on the original labels, against a gate of .70 set in advance</span></div>
+   <div><b>.70</b><span>macro-F1 success bar, fixed before testing; not yet cleared on raw labels</span></div>
+  </div>
+  <div class="cr-grid two">
+   <div>
+    <h3 class="cr-h3">What it does</h3>
+    <ul class="cr-list">
+     <li>Runs end to end, from raw messages to evaluation</li>
+     <li>Labels each message on two layers: the type of behaviour and how serious it is</li>
+     <li>Applies an annotator-agreement gate and author-level data splits, so no child’s posts leak between training and test</li>
+     <li>Compares behaviour-based labels with conventional keyword labels, using a TF-IDF and linear SVM baseline and a fine-tuned XLM-RoBERTa</li>
+    </ul>
+    <h3 class="cr-h3">What the pilot shows</h3>
+    <p class="cr-p">On raw labels no model clears the bar yet, and both reasons strengthen the proposal. The legacy labels agree at only .41, so re-annotation against a trained manual must come first. The rare identity-targeting class has only about 200 examples in the English corpus, too few to learn. These are feasibility results, not findings.</p>
+    <p class="cr-links"><a href="https://doi.org/10.5281/zenodo.20065767">Research plan preprint (Zenodo)</a><a href="https://doi.org/10.5281/zenodo.22171634">Reference code (Zenodo)</a></p>
+   </div>
+   <div>
+    <h3 class="cr-h3">Two labels for every message</h3>
+    <div class="ex-wrap"><table class="ex">
+     <caption>Examples adapted from the corpora</caption>
+     <thead><tr><th scope="col">Message</th><th scope="col">Type</th><th scope="col">Severity</th></tr></thead>
+     <tbody>
+      <tr><td>“Good luck with the exam tomorrow, you’ve got this!”</td><td>None</td><td>0 · none</td></tr>
+      <tr><td>“ugh this song is so damn catchy I can’t stop”</td><td>None</td><td>1 · mild, swearing not aimed at anyone</td></tr>
+      <tr><td>“nobody likes you, just stop posting, you’re an embarrassment”</td><td>Harassment</td><td>2 · aimed at one person</td></tr>
+      <tr><td>“people like you shouldn’t even be allowed in this country”</td><td>Identity-targeting</td><td>3 · severe</td></tr>
+     </tbody>
+    </table></div>
+   </div>
+  </div>
+  <div class="mgrid three cr-figs">
+    <figure class="fig" data-lb="figs" data-title="Two-layer behavioural taxonomy" data-meta="CySerenity research plan · Zenodo 2026" data-ctx="Each message is described by the type of aggressive behaviour, after Willard, and by each participant’s involvement, after the participant-role tradition associated with Salmivalli.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Two-layer behavioural taxonomy"><svg viewBox="0 0 720 350" style="aspect-ratio:720/350" role="img" aria-label="Two-layer behavioural taxonomy: each message in an exchange is annotated for the type of aggressive behaviour and for participant involvement" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="120" y="24.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="120" dy="0">An online exchange</tspan></text><rect class="bub" x="20" y="46" width="170" height="46" rx="16"/><line class="bar" x1="38" y1="64" x2="160" y2="64"/><line class="bar" x1="38" y1="76" x2="113.50000000000001" y2="76"/><rect class="bub hi" x="60" y="112" width="160" height="46" rx="16"/><line class="bar" x1="78" y1="130" x2="190" y2="130"/><line class="bar" x1="78" y1="142" x2="148.0" y2="142"/><rect class="bub" x="20" y="178" width="140" height="46" rx="16"/><line class="bar" x1="38" y1="196" x2="130" y2="196"/><line class="bar" x1="38" y1="208" x2="97.0" y2="208"/><rect class="bub" x="60" y="244" width="170" height="46" rx="16"/><line class="bar" x1="78" y1="262" x2="200" y2="262"/><line class="bar" x1="78" y1="274" x2="153.5" y2="274"/><line class="ln" x1="222" y1="135" x2="330" y2="92" marker-end="url(#m3)"/><line class="ln" x1="222" y1="135" x2="330" y2="238" marker-end="url(#m3)"/><rect class="bx strong" x="332" y="40" width="370" height="110"/><text class="t" x="517.0" y="95.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="517.0" dy="0"></tspan></text><text class="s" x="352" y="70.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Layer 1</tspan></text><text class="t sf" x="352" y="100.0" font-size="24" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Type of aggressive behaviour</tspan></text><text class="s" x="352" y="128.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">after Willard</tspan></text><rect class="bx strong" x="332" y="186" width="370" height="110"/><text class="t" x="517.0" y="241.0" font-size="15" text-anchor="middle" dominant-baseline="middle"><tspan x="517.0" dy="0"></tspan></text><text class="s" x="352" y="216.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Layer 2</tspan></text><text class="t sf" x="352" y="246.0" font-size="24" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">Participant involvement</tspan></text><text class="s" x="352" y="274.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="352" dy="0">after the participant-role tradition (Salmivalli)</tspan></text><text class="s" x="20" y="330.0" font-size="13" text-anchor="start" dominant-baseline="middle"><tspan x="20" dy="0">Each message is annotated on both layers.</tspan></text></svg></button>
+     <figcaption><span class="st dev">Exploratory</span><h4>Behavioural taxonomy of cyber-aggression</h4><p>What the aggression is, and who is involved in which role.</p></figcaption>
+    </figure>
+    <figure class="fig" data-lb="figs" data-title="Text-classification feasibility workflow" data-meta="Reference code v2 · August 2026" data-ctx="An end-to-end pipeline on Formspring (English) and OffendES (Spanish), built in Python with AI coding assistance. Thresholds were fixed before testing; both were missed, and this is reported as a feasibility result.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: Text-classification feasibility workflow"><svg viewBox="0 0 770 276" style="aspect-ratio:770/276" role="img" aria-label="Feasibility pipeline from two public corpora through annotation agreement checks, splits and models to macro-F1 evaluation; both thresholds were missed" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="10" y="18.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Formspring (English) and OffendES (Spanish)</tspan></text><rect class="bx" x="10" y="40" width="112" height="96"/><text class="t" x="66.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="66.0" dy="0">Two public</tspan><tspan x="66.0" dy="17">corpora</tspan><tspan x="66.0" dy="17">EN · ES</tspan></text><line class="ln" x1="122" y1="88" x2="136" y2="88" marker-end="url(#m4)"/><rect class="bx" x="136" y="40" width="112" height="96"/><text class="t" x="192.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="192.0" dy="0">Preparation</tspan><tspan x="192.0" dy="17">and label</tspan><tspan x="192.0" dy="17">mapping</tspan></text><line class="ln" x1="248" y1="88" x2="262" y2="88" marker-end="url(#m4)"/><rect class="bx strong" x="262" y="40" width="112" height="96"/><text class="t" x="318.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="318.0" dy="0">Annotation</tspan><tspan x="318.0" dy="17">agreement</tspan><tspan x="318.0" dy="17">check</tspan></text><line class="ln" x1="374" y1="88" x2="388" y2="88" marker-end="url(#m4)"/><rect class="bx" x="388" y="40" width="112" height="96"/><text class="t" x="444.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="444.0" dy="0">Author-level</tspan><tspan x="444.0" dy="17">stratified</tspan><tspan x="444.0" dy="17">splits</tspan></text><line class="ln" x1="500" y1="88" x2="514" y2="88" marker-end="url(#m4)"/><rect class="bx" x="514" y="40" width="112" height="96"/><text class="t" x="570.0" y="79.5" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="570.0" dy="0">TF-IDF + SVM</tspan><tspan x="570.0" dy="17">XLM-RoBERTa</tspan></text><line class="ln" x1="626" y1="88" x2="640" y2="88" marker-end="url(#m4)"/><rect class="bx strong" x="640" y="40" width="112" height="96"/><text class="t" x="696.0" y="71.0" font-size="13" text-anchor="middle" dominant-baseline="middle"><tspan x="696.0" dy="0">Macro-F1 with</tspan><tspan x="696.0" dy="17">bootstrap</tspan><tspan x="696.0" dy="17">intervals</tspan></text><line class="ln" x1="318" y1="136" x2="318" y2="168" stroke-dasharray="3 3"/><text class="s" x="318" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="318" dy="0">Threshold α ≥ .70</tspan></text><text class="t sf" x="318" y="206.0" font-size="17" text-anchor="middle" dominant-baseline="middle"><tspan x="318" dy="0">Original labels ≈ .41</tspan></text><line class="ln" x1="696" y1="136" x2="696" y2="168" stroke-dasharray="3 3"/><text class="s" x="696" y="186.0" font-size="12" text-anchor="middle" dominant-baseline="middle"><tspan x="696" dy="0">Threshold ≥ .70</tspan></text><text class="t sf" x="696" y="206.0" font-size="17" text-anchor="middle" dominant-baseline="middle"><tspan x="696" dy="0">Baselines .577 · .576</tspan></text><line class="hl" x1="10" y1="236" x2="760" y2="236"/><text class="s" x="10" y="258.0" font-size="12.5" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Thresholds were fixed before testing. Both fell short and are reported as such: a feasibility result, not a validated model.</tspan></text></svg></button>
+     <figcaption><span class="st dev">Proof of concept</span><h4>Text-classification workflow</h4><p>Runs end to end on real data; neither threshold was met.</p></figcaption>
+    </figure>
+    <figure class="fig" data-lb="figs" data-title="CySerenity: proposed framework" data-meta="Proposed, subject to funding" data-ctx="The next stage moves from classifying single messages to anticipating escalation in whole exchanges, and to preventive responses designed with children, parents and schools. Nothing here is completed or validated.">
+     <button class="fthumb rv" type="button" aria-label="Enlarge figure: CySerenity proposed framework"><svg viewBox="0 0 728 260" style="aspect-ratio:728/260" role="img" aria-label="Proposed framework: reliable annotation, then escalation and roles, then context-sensitive prevention, grounded in children’s rights and privacy" xmlns="http://www.w3.org/2000/svg"><defs><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs><text class="s" x="10" y="20.0" font-size="12" text-anchor="start" dominant-baseline="middle"><tspan x="10" dy="0">Proposed next stage, subject to funding</tspan></text><rect class="bx" x="10" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="118" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="118" dy="0">Reliable</tspan><tspan x="118" dy="30">annotation</tspan></text><text class="s" x="118" y="140.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="118" dy="0">Trained annotators,</tspan><tspan x="118" dy="16">two-layer taxonomy</tspan></text><line class="ln" x1="226" y1="115" x2="256" y2="115" marker-end="url(#m5)" stroke-dasharray="2 4"/><rect class="bx" x="256" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="364" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Escalation</tspan><tspan x="364" dy="30">and roles</tspan></text><text class="s" x="364" y="140.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Whole exchanges,</tspan><tspan x="364" dy="16">shifting roles</tspan></text><line class="ln" x1="472" y1="115" x2="502" y2="115" marker-end="url(#m5)" stroke-dasharray="2 4"/><rect class="bx" x="502" y="40" width="216" height="150" stroke-dasharray="2 4"/><text class="t sf" x="610" y="69.0" font-size="23" text-anchor="middle" dominant-baseline="middle"><tspan x="610" dy="0">Context-sensitive</tspan><tspan x="610" dy="30">prevention</tspan></text><text class="s" x="610" y="132.0" font-size="12.5" text-anchor="middle" dominant-baseline="middle"><tspan x="610" dy="0">Designed and evaluated</tspan><tspan x="610" dy="16">with children, parents</tspan><tspan x="610" dy="16">and schools</tspan></text><rect class="band" x="10" y="208" width="708" height="40"/><text class="t" x="364" y="228.0" font-size="14" text-anchor="middle" dominant-baseline="middle"><tspan x="364" dy="0">Children’s rights and privacy considered from the outset</tspan></text></svg></button>
+     <figcaption><span class="st plan">Proposed</span><h4>CySerenity framework</h4><p>From reliable annotation to context-sensitive prevention.</p></figcaption>
+    </figure>
+  </div>
+ </div>
+</section>
+<section class="sec cr" id="presented">
+ <div class="wrap">
+  <p class="kicker">Presented to</p>
+  <div class="pres">
+   <a class="pcard" href="../library/#db"><span class="xk">Research briefing · October 2026</span><b>Ofcom, Online Safety Technology team</b><span class="xd">CySerenity and the gap it addresses: how platforms recognise bullying that has no keyword, and how a behaviour-based test framework could help evaluate detection tools for peer aggression among under-16s.</span><span class="go">Listed in the Research Library <span class="ar" aria-hidden="true">→</span></span></a>
+   <a class="pcard" href="../talks/whose-child-is-it/"><span class="xk">Talk · 19 November 2026</span><b>Whose child is it?</b><span class="xd">Digital Futures for Children centre, London School of Economics and Political Science. A decade of evidence from Malaysia and Iran, closing with CySerenity as an answer to AI moderation’s struggle with context and cultural nuance.</span><span class="go">Read the talk summary <span class="ar" aria-hidden="true">→</span></span></a>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="sitefoot">
+ <div class="wrap">
+  <div><a class="mark" href="../">Misha Teimouri</a><p>Children’s digital wellbeing, online safety and responsible AI.</p></div>
+  <div class="fl"><a href="mailto:misha.teimoury@gmail.com">misha.teimoury@gmail.com</a><span class="profiles"><a href="https://www.linkedin.com/in/misha-teimouri/">LinkedIn</a><a href="https://www.researchgate.net/profile/Misha-Teimouri">ResearchGate</a><a href="https://orcid.org/0000-0001-7669-6196">ORCID</a></span><a href="../cv/Misha_Teimouri_Academic_CV.pdf" download>Academic CV ↓</a></div>
+ </div>
+</footer>
+<dialog class="lb" id="lb" aria-labelledby="lb-t">
+ <div class="dtop"><span class="pd" id="lb-n"></span><button class="x" type="button" id="lb-x" aria-label="Close">×</button></div>
+ <div class="lbstage" id="lb-s"></div>
+ <div class="lbcap"><h3 id="lb-t"></h3><p class="lbmeta" id="lb-m"></p><p id="lb-c"></p></div>
+ <div class="dnav"><button class="link" type="button" id="lb-p">← Previous</button><button class="link" type="button" id="lb-f">Next →</button></div>
+</dialog>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

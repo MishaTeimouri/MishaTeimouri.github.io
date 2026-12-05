@@ -51,7 +51,7 @@ const shortT=w=>w.t.split(':')[0];
 const skillsFor=id=>SKILLS.filter(s=>s[1].includes(id)).map(s=>s[0]);
 
 /* Publications database (unchanged from v2) */
-const T={j:'Journal article',p:'Proceedings',b:'Book',r:'Preprint',c:'Conference talk'};
+const T={j:'Journal article',p:'Proceedings',b:'Book',r:'Preprint',c:'Talk'};
 const P=[
 ['r',2026,'Teimouri, M.','Introducing Cyber Serenity (CySerenity) Intervention; an AI-powered educational setup for regulating cyber aggression among primary and secondary students','Zenodo. v1, research plan (7 May 2026); v2 adds reference code (30 August 2026)','10.5281/zenodo.20065767','10.5281/zenodo.22171634'],
 ['j',2024,'Panjehfouladgaran, H., Stavropoulou, F., & Teimouri, M.','How has the COVID-19 pandemic affected students’ online social presence?','INFORMS Transactions on Education, 25(2), 106–121','10.1287/ited.2022.0054'],
@@ -72,6 +72,8 @@ const P=[
 ['p',2014,'Omar, S. Z., Daud, A., Hassan, M. S., Bolong, J., & Teimmouri, M.','Children internet usage: Opportunities for self-development','Procedia – Social and Behavioral Sciences, 155, 75–80','10.1016/j.sbspro.2014.10.259'],
 ['c',2014,'Benrazavi, S. R., & Teimouri, M.','The application of parental mediation model on online game addiction among adolescents: A conceptual review','4th International Conference on Advances in Social Sciences, Kuala Lumpur',''],
 ['c',2014,'Teimouri, M., Hassan, S., Adzharuddin, N. A., & Bolong, J.','Online risks to children','Be Safe; Go Online, Universiti Putra Malaysia',''],
+['c',2026,'Teimouri, M.','Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran','Talk, Digital Futures for Children centre, London School of Economics and Political Science, 19 November 2026',''],
+['c',2026,'Teimouri, M.','CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier','Research briefing to Ofcom’s Online Safety Technology team (online), October 2026',''],
 ['c',2014,'Teimouri, M.','Application of an expectancy-value approach toward child online risk','International Conference on Institutionalization of Child Rights in the Digital Future, Istanbul University',''],
 ['c',2014,'Teimouri, M., & Hassan, S.','What is upsetting our children online?','International Conference on Communication and Media, Langkawi',''],
 ['c',2013,'Teimouri, M., Hassan, S., Adzharuddin, A., Bolong, J., Daud, A., & Omar, Z.','Parental mediation model and online child risk: Cyberbullying, game addiction, and pornography','MENTION13, Universiti Kebangsaan Malaysia',''],
@@ -96,7 +98,8 @@ const ACC={
  '10.1007/s12187-015-9316-4':{acc:'Subscription',req:1},
  '10.1007/s11469-015-9561-2':{acc:'Subscription',req:1}
 };
-const accFor=p=>ACC[p.d]||(p.k==='b'?{acc:'Print book'}:p.k==='c'?{acc:'Conference presentation'}:{acc:'No online copy linked',req:1});
+const TALKS={'Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran':{acc:'Talk · summary online',sum:'../talks/whose-child-is-it/',sumL:'Read the talk summary'},'CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier':{acc:'Research briefing',sum:'../current-research/',sumL:'About CySerenity'}};
+const accFor=p=>ACC[p.d]||TALKS[p.t]||(p.k==='b'?{acc:'Print book'}:p.k==='c'?{acc:'Conference presentation'}:{acc:'No online copy linked',req:1});
 const EMAIL='misha.teimoury@gmail.com';
 const ROLES=[['PhD, UPM',2011,2015.6],['RUGS grant',2012.7,2015.25],['Lecturing, Tehran',2016.7,2022.5],['CySerenity research',2023,2026.95]];
 const JOURNALS=['Scientific Reports','Frontiers in Psychology','Child Indicators Research','Journal of Child and Family Studies','International Journal of Bullying Prevention','Cyberpsychology, Behavior, and Social Networking','Sexuality & Culture','Heliyon','Discover Public Health','Discover Psychology','The Open Psychology Journal','International Journal of Evaluation and Research in Education'];
@@ -185,7 +188,7 @@ if(dlg){
 if($('pubs')){
  let kind='all',allPubs=false;
  const q=$('q'),sortSel=$('sort'),list=$('pubs');
- const opts=[['all','All',P.length],['j','Journal articles',count('j')],['p','Proceedings',count('p')],['b','Books',count('b')],['r','Preprints',count('r')],['c','Conference talks',count('c')]];
+ const opts=[['all','All',P.length],['j','Journal articles',count('j')],['p','Proceedings',count('p')],['b','Books',count('b')],['r','Preprints',count('r')],['c','Conferences and talks',count('c')]];
  $('chips').innerHTML=opts.map(([k,n,c])=>`<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k==='all'}">${esc(n)}<small>${c}</small></button>`).join('');
  const me=/(Teim\w*ri|Teimoury|Teimmouri), M\./g;
  const I={pdf:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>',dl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',ext:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',mail:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 6l9 7 9-7"/></svg>',abs:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg>'};
@@ -198,6 +201,7 @@ if($('pubs')){
   if(a.read)acts.push(`<a class="act${a.view?'':' pri'}" href="${a.read}">${I.ext}${a.view?'Article page':'Read free online'}</a>`);
   if(a.req)acts.push(`<a class="act" href="mailto:${EMAIL}?subject=${encodeURIComponent('Copy request: '+p.t)}">${I.mail}Request a copy</a>`);
   if(p.d)acts.push(`<a class="act" href="https://doi.org/${esc(p.d)}">${I.ext}DOI ${esc(p.d)}</a>`);
+  if(a.sum)acts.push(`<a class="act pri" href="${a.sum}">${I.ext}${esc(a.sumL)}</a>`);
   if(a.code)acts.push(`<a class="act" href="${a.code}">${I.ext}Reference code (v2)</a>`);
   let ab='';
   if(p.d||a.abs){
