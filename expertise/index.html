@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Academic Expertise · Misha Teimouri</title>
 <meta name="description" content="Principal and supporting areas of academic expertise, capabilities and professional experience.">
-<link rel="stylesheet" href="../assets/site.css?v=f09c8aaf31">
+<link rel="stylesheet" href="../assets/site.css?v=8757a28076">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body data-page="expertise">
@@ -69,7 +69,8 @@
      </div></dialog>
 <script>(function(){
 function op(id){var d=document.getElementById(id);if(!d||!d.showModal||!d.classList.contains('tdlg'))return false;if(!d.open)d.showModal();var b=d.querySelector('.tdb');if(b)b.scrollTop=0;return true}
-document.querySelectorAll('.tcard').forEach(function(a){a.addEventListener('click',function(e){if(op(a.dataset.t)){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t)}})});
+document.querySelectorAll('.tcard').forEach(function(a){a.addEventListener('click',function(e){if(op(a.dataset.t)){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);if(a.dataset.chip){var c=document.getElementById('chip-'+a.dataset.chip);if(c)c.click();var h=document.getElementById(a.dataset.t+'-h');if(h)h.textContent=a.querySelector('b').textContent}}})});
+addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tcard[data-chip]').forEach(function(a){var c=document.querySelector('#chip-'+a.dataset.chip+' small'),n=a.querySelector('.tn');if(c&&n)n.textContent=c.textContent})});
 document.querySelectorAll('.tdlg').forEach(function(d){d.querySelector('.tx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);var c=document.querySelector('.tcard[data-t="'+d.id+'"]');if(c)c.focus({preventScroll:true})})});
 function fromHash(){var h=decodeURIComponent(location.hash.slice(1));if(!h)return;var el=document.getElementById(h);if(!el)return;var d=el.closest('.tdlg');if(!d)return;op(d.id);if(el!==d){var det=el.closest('details');if(det)det.open=true;setTimeout(function(){el.scrollIntoView({block:'start'})},60)}}
 fromHash();addEventListener('hashchange',fromHash);
@@ -82,6 +83,6 @@ fromHash();addEventListener('hashchange',fromHash);
  </div>
 </footer>
 
-<script src="../assets/site.js?v=f09c8aaf31" defer></script>
+<script src="../assets/site.js?v=8757a28076" defer></script>
 </body>
 </html>

@@ -1045,6 +1045,26 @@ body:has(.tdlg[open]){overflow:hidden}
 @media (max-width:620px){.tdlg{margin:0}}
 .tdlg:focus,.tdlg:focus-visible{outline:none}
 @media (max-width:560px){.tcard .tk{display:none}.tcard{gap:4px;padding:12px 40px 12px 14px}.tcard b{font-size:1.0312rem}.tcard .ts{font-size:0.8438rem;line-height:1.45}.tcard::after{top:12px;right:14px}.rq p{font-size:1rem!important}.tpage h1{font-size:2.125rem}}
+/* Current Research + Library as card pages */
+.tgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.tgrid.three{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tgrid.three{grid-template-columns:1fr}}
+.tpage .pintro{font-size:clamp(0.9375rem,1.15vw,1.125rem)!important;line-height:1.55;max-width:72ch;margin:0 0 clamp(14px,2.6vh,26px)}
+.tcard .tn{letter-spacing:0}
+.tdb .lbook{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:start}
+.tdb .lbook .cover img{width:100%;height:auto;display:block}
+.tdb .lbook .sel{margin-top:8px}
+.tdb .tmodel{display:flex;flex-direction:column;gap:12px;border:0;padding:0;margin:0}
+.tdb .tmodel .athumb.eq{max-width:420px}
+.tdb .hv{margin:0 0 20px}
+.tdb .flow{margin:0}
+.tdb .cited{grid-template-columns:1fr}
+@media (max-width:560px){.tdb .lbook{grid-template-columns:1fr}.tdb .lbook .cover{max-width:140px}}
+.tdb .wrap{max-width:none;padding:0;margin:0}
+.tdb .pubs .pub h3{font-size:clamp(1.0625rem,1.3vw,1.25rem)!important;line-height:1.3}
+.tdb .pubs .pub .yr{font-size:1.125rem}
+.tdb .cr-lead{font-size:clamp(1.125rem,1.4vw,1.3125rem)!important}
+.tdb .charts{gap:24px}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
