@@ -125,8 +125,8 @@ const abs=u=>/^(https?:|mailto:|#|\/)/.test(u)?u:ROOT+u;
 /* Old single-page links (#research, #r-doctoral …) now live on their own pages */
 if(PAGE==='home'&&location.hash.length>1){
  const h=decodeURIComponent(location.hash.slice(1));
- const map={about:'about/',book:'',research:'research/',models:'models/',work:'work/',capabilities:'expertise/#capabilities',journey:'expertise/',gallery:'about/#gallery',library:'library/',contact:'contact/'};
- const to=byId[h]?'work/#'+h:h.startsWith('dom-')?'work/#'+h:h.startsWith('r-')?'research/#'+h:map[h];
+ const map={about:'',book:'library/',research:'research/',models:'models/',work:'library/',capabilities:'expertise/#capabilities',journey:'expertise/',gallery:'',library:'library/',contact:'contact/'};
+ const to=byId[h]?'research/#r-projects':h.startsWith('dom-')?'library/':h.startsWith('r-')?'research/#'+h:map[h];
  if(to)location.replace(to);
 }
 

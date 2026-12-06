@@ -1002,6 +1002,49 @@ body[data-page=expertise] p,body[data-page=expertise] li{text-align:left}
 .about2 .cta{margin-top:clamp(22px,4vh,36px)}
 @media (max-width:1000px){.a2-cols{grid-template-columns:1fr 1fr}.a2-cols p.a2-lead{grid-column:1/-1}}
 @media (max-width:767px){.a2-cols{grid-template-columns:1fr;gap:16px}.about2 h1.a2-h{font-size:1.875rem;max-width:none}.a2-cols p.a2-lead{font-size:1.125rem}}
+/* ---------- One-screen topic pages: cards open in-page panels ---------- */
+.tpage{padding-top:clamp(18px,3.2vh,40px);padding-bottom:clamp(18px,3vh,36px)}
+.tpage h1{margin:0 0 clamp(10px,1.8vh,18px)}
+.rq{margin:0 0 clamp(16px,3vh,30px);max-width:60ch}
+.rq p{font-size:clamp(1.0625rem,1.35vw,1.3125rem)!important;line-height:1.45;font-weight:500}
+.rq footer{font-size:0.8125rem;color:var(--soft);margin-top:6px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-left:1px solid var(--line)}
+.tcard{position:relative;display:flex;flex-direction:column;gap:8px;min-height:clamp(150px,24vh,210px);padding:18px 20px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.tcard .tk,.tdh .tk{font-size:0.7188rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tcard b{font:600 clamp(1.0625rem,1.25vw,1.25rem)/1.25 var(--sans);letter-spacing:-.01em}
+.tcard .ts{font-size:0.9062rem;line-height:1.5;color:var(--soft)}
+.tcard .tm{margin-top:auto;font-size:0.8125rem;font-weight:600}
+.tcard:hover,.tcard:focus-visible{background:var(--ink);color:var(--bg)}
+.tcard:hover .tk,.tcard:hover .ts,.tcard:focus-visible .tk,.tcard:focus-visible .ts{color:var(--bg);opacity:.75}
+@media (max-width:1000px){.tgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tgrid{grid-template-columns:1fr}.tcard{min-height:0;padding:14px 16px}.tcard .tm{display:none}.tcard::after{content:"→";position:absolute;right:16px;top:14px}}
+.tdlg{width:min(900px,calc(100vw - 32px));max-width:none;max-height:min(86vh,920px);padding:0;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.tdlg[open]{display:flex;flex-direction:column}
+.tdlg::backdrop{background:rgba(0,0,0,.6)}
+.tdh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px 26px 14px;border-bottom:1px solid var(--line)}
+.tdh h2{font:650 clamp(1.375rem,2vw,1.75rem)/1.2 var(--sans);letter-spacing:-.02em;margin:6px 0 0}
+.tx{flex:none;width:40px;height:40px;border:1px solid var(--line);background:none;color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer;border-radius:50%}
+.tx:hover{background:var(--ink);color:var(--bg)}
+.tdb{overflow:auto;padding:20px 26px 28px;overscroll-behavior:contain}
+.tdb p{max-width:70ch;line-height:1.65;margin:0 0 14px}
+.tdb ul{margin:0 0 14px;padding-left:1.1em}.tdb li{margin:0 0 8px;line-height:1.55}
+.tdb .tsep{border:0;border-top:1px solid var(--line);margin:18px 0}
+.tdb details.more-toggle{margin-top:8px}
+body:has(.tdlg[open]){overflow:hidden}
+@media (max-width:620px){.tdlg{width:100vw;height:100dvh;max-height:100dvh;margin:0;border:0}.tdh{padding:14px 16px 12px}.tdb{padding:16px 16px 24px}}
+/* Home: slow word-by-word reveal of the research line */
+.role.rise span[aria-hidden] span{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i) * .28s + .5s)}
+@keyframes rise{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.role.rise span[aria-hidden] span{opacity:1;transform:none;animation:none}}
+.explore{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.explore{grid-template-columns:1fr}.xcard{border-right:0;margin-right:0}.xcard+.xcard{border-top:1px solid var(--line)}}
+/* Contact: location, small */
+.cloc{margin:18px 0 0;font-size:0.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tdlg{margin:auto;inset:0}
+.tdb h4{font-size:clamp(1rem,1.15vw,1.125rem)!important;line-height:1.3}
+@media (max-width:620px){.tdlg{margin:0}}
+.tdlg:focus,.tdlg:focus-visible{outline:none}
+@media (max-width:560px){.tcard .tk{display:none}.tcard{gap:4px;padding:12px 40px 12px 14px}.tcard b{font-size:1.0312rem}.tcard .ts{font-size:0.8438rem;line-height:1.45}.tcard::after{top:12px;right:14px}.rq p{font-size:1rem!important}.tpage h1{font-size:2.125rem}}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
