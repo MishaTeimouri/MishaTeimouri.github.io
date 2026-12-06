@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Current Research: CySerenity · Misha Teimouri</title>
 <meta name="description" content="CySerenity: detecting children’s cyber-aggression earlier by its behaviour, with a working prototype on real data.">
-<link rel="stylesheet" href="../assets/site.css?v=1d36c663b6">
+<link rel="stylesheet" href="../assets/site.css?v=2ba1f11e7a">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="canonical" href="https://mishateimouri.github.io/current-research/">
 <meta property="og:type" content="website">
@@ -117,7 +117,7 @@
    <a class="pcard" href="../talks/whose-child-is-it/"><span class="xk">Talk · 19 November 2026</span><b>Whose child is it?</b><span class="xd">To the research team of the Digital Futures for Children (DFC) centre at the London School of Economics and Political Science. A decade of evidence from Malaysia and Iran, closing with CySerenity.</span><span class="go">Read the talk summary <span class="ar" aria-hidden="true">→</span></span></a>
   </div></div></dialog>
 <script>(function(){
-function op(id){var d=document.getElementById(id);if(!d||!d.showModal||!d.classList.contains('tdlg'))return false;if(!d.open)d.showModal();var b=d.querySelector('.tdb');if(b)b.scrollTop=0;return true}
+function op(id){var d=document.getElementById(id);if(!d||!d.showModal||!d.classList.contains('tdlg'))return false;document.querySelectorAll('.tdlg[open]').forEach(function(o){if(o!==d)o.close()});if(!d.open)d.showModal();var b=d.querySelector('.tdb');if(b)b.scrollTop=0;return true}
 document.querySelectorAll('.tcard').forEach(function(a){a.addEventListener('click',function(e){if(op(a.dataset.t)){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);if(a.dataset.chip){var c=document.getElementById('chip-'+a.dataset.chip);if(c)c.click();var h=document.getElementById(a.dataset.t+'-h');if(h)h.textContent=a.querySelector('b').textContent}}})});
 addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tcard[data-chip]').forEach(function(a){var c=document.querySelector('#chip-'+a.dataset.chip+' small'),n=a.querySelector('.tn');if(c&&n)n.textContent=c.textContent})});
 document.querySelectorAll('.tdlg').forEach(function(d){d.querySelector('.tx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);var c=document.querySelector('.tcard[data-t="'+d.id+'"]');if(c)c.focus({preventScroll:true})})});
@@ -137,6 +137,6 @@ fromHash();addEventListener('hashchange',fromHash);
  <div class="lbcap"><h3 id="lb-t"></h3><p class="lbmeta" id="lb-m"></p><p id="lb-c"></p></div>
  <div class="dnav"><button class="link" type="button" id="lb-p">← Previous</button><button class="link" type="button" id="lb-f">Next →</button></div>
 </dialog>
-<script src="../assets/site.js?v=1d36c663b6" defer></script>
+<script src="../assets/site.js?v=2ba1f11e7a" defer></script>
 </body>
 </html>

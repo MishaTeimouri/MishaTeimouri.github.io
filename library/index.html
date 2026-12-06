@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Library · Misha Teimouri</title>
 <meta name="description" content="Searchable publications by Misha Teimouri, with open copies where available.">
-<link rel="stylesheet" href="../assets/site.css?v=1d36c663b6">
+<link rel="stylesheet" href="../assets/site.css?v=2ba1f11e7a">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="canonical" href="https://mishateimouri.github.io/library/">
 <meta property="og:type" content="website">
@@ -71,7 +71,7 @@
    <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7044585/"><span class="j">Journal of Behavioral Addictions</span><span class="y">8(4), 2019</span><span class="t">A systematic review of parental mediation and adolescents’ problematic online screen use includes Benrazavi, Teimouri and Griffiths (2015) in its evidence base.</span><span class="go">Read the review (open access) <span class="ar" aria-hidden="true">→</span></span></a>
   </div></div></dialog>
 <script>(function(){
-function op(id){var d=document.getElementById(id);if(!d||!d.showModal||!d.classList.contains('tdlg'))return false;if(!d.open)d.showModal();var b=d.querySelector('.tdb');if(b)b.scrollTop=0;return true}
+function op(id){var d=document.getElementById(id);if(!d||!d.showModal||!d.classList.contains('tdlg'))return false;document.querySelectorAll('.tdlg[open]').forEach(function(o){if(o!==d)o.close()});if(!d.open)d.showModal();var b=d.querySelector('.tdb');if(b)b.scrollTop=0;return true}
 document.querySelectorAll('.tcard').forEach(function(a){a.addEventListener('click',function(e){if(op(a.dataset.t)){e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);if(a.dataset.chip){var c=document.getElementById('chip-'+a.dataset.chip);if(c)c.click();var h=document.getElementById(a.dataset.t+'-h');if(h)h.textContent=a.querySelector('b').textContent}}})});
 addEventListener('DOMContentLoaded',function(){document.querySelectorAll('.tcard[data-chip]').forEach(function(a){var c=document.querySelector('#chip-'+a.dataset.chip+' small'),n=a.querySelector('.tn');if(c&&n)n.textContent=c.textContent})});
 document.querySelectorAll('.tdlg').forEach(function(d){d.querySelector('.tx').addEventListener('click',function(){d.close()});d.addEventListener('click',function(e){if(e.target===d)d.close()});d.addEventListener('close',function(){if(location.hash)history.replaceState(null,'',location.pathname+location.search);var c=document.querySelector('.tcard[data-t="'+d.id+'"]');if(c)c.focus({preventScroll:true})})});
@@ -86,6 +86,6 @@ fromHash();addEventListener('hashchange',fromHash);
  </div>
 </footer>
 
-<script src="../assets/site.js?v=1d36c663b6" defer></script>
+<script src="../assets/site.js?v=2ba1f11e7a" defer></script>
 </body>
 </html>

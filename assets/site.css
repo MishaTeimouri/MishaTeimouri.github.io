@@ -1067,6 +1067,18 @@ body:has(.tdlg[open]){overflow:hidden}
 .tdb .charts{gap:24px}
 .pub .pcov{float:right;width:96px;height:auto;margin:0 0 12px 20px;border:1px solid var(--line)}
 @media (max-width:560px){.pub .pcov{width:68px;margin-left:12px}}
+/* Expertise panels: capabilities as a plain list, grants */
+.tdb .capl2{columns:3 200px;column-gap:28px;padding-left:1.1em;margin:0}
+.tdb .capl2 li{break-inside:avoid;font:inherit;font-size:inherit;margin:0 0 8px}
+.tdb .xlede{color:var(--soft)}
+.tdb .grant{padding:4px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tdb .grant:last-child{border-bottom:0;margin-bottom:0}
+.tdb .gk{font-size:0.7812rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 6px}
+.tdb .grant h3{font:600 clamp(1.0625rem,1.3vw,1.25rem)/1.3 var(--sans);margin:0 0 12px}
+.tdb .gdl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 18px;margin:0}
+.tdb .gdl dt{color:var(--soft);font-size:0.875rem}
+.tdb .gdl dd{margin:0;line-height:1.55}
+@media (max-width:560px){.tdb .gdl{grid-template-columns:1fr;gap:2px}.tdb .gdl dd{margin-bottom:8px}}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
