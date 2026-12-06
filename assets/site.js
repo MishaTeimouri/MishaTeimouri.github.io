@@ -210,7 +210,8 @@ if($('pubs')){
    ab=`<div class="abs" id="abs-${p.i}" hidden>${ab}</div>`;
   }
   const au=hl(esc(p.a),t).replace(me,'<b>$&</b>');
-  return `<li class="pub"><span class="yr">${hl(String(p.y),t)}</span><div><div class="kind"><span>${T[p.k]}</span><span>${esc(a.acc)}</span></div><h3>${hl(esc(p.t),t)}</h3><p class="au">${au}</p><p class="ve"><em>${hl(esc(p.v),t)}</em></p>${acts.length?`<div class="acts">${acts.join('')}</div>`:''}${ab}</div></li>`;
+  const cov=/^DigiParenting/.test(p.t)?`<img class="pcov" src="/img/digiparenting-cover.jpg" alt="Cover of DigiParenting: Navigating Online Risks for Children" width="324" height="500" loading="lazy">`:'';
+  return `<li class="pub"><span class="yr">${hl(String(p.y),t)}</span><div>${cov}<div class="kind"><span>${T[p.k]}</span><span>${esc(a.acc)}</span></div><h3>${hl(esc(p.t),t)}</h3><p class="au">${au}</p><p class="ve"><em>${hl(esc(p.v),t)}</em></p>${acts.length?`<div class="acts">${acts.join('')}</div>`:''}${ab}</div></li>`;
  };
  const render=()=>{
   const t=q.value.trim(),tl=t.toLowerCase();

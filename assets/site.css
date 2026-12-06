@@ -1065,6 +1065,8 @@ body:has(.tdlg[open]){overflow:hidden}
 .tdb .pubs .pub .yr{font-size:1.125rem}
 .tdb .cr-lead{font-size:clamp(1.125rem,1.4vw,1.3125rem)!important}
 .tdb .charts{gap:24px}
+.pub .pcov{float:right;width:96px;height:auto;margin:0 0 12px 20px;border:1px solid var(--line)}
+@media (max-width:560px){.pub .pcov{width:68px;margin-left:12px}}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
