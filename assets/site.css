@@ -969,6 +969,21 @@ body[data-page=expertise] p,body[data-page=expertise] li{text-align:left}
 .q p,blockquote p,.tsum-lead,.cr-lead,.bsig,.tq,.tq p,.lede,.about-grid .lede{font-weight:500!important;letter-spacing:-.015em}
 .q p{font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.3}
 .tsum-lead{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.4}
+/* model on phones: readable path list instead of a sideways-scrolling diagram */
+.pm-mlist{display:none}
+@media (max-width:620px){
+ .pm-diagram{display:none}
+ .pm-mlist{display:block;border:1px solid var(--line);border-radius:6px;padding:1rem;background:var(--bg)}
+ .pm-mh{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:0 0 .6rem}
+ .pm-mlist ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+ .pm-mlist li{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.55rem .7rem;border:1px solid var(--line);border-radius:4px;font-size:.9rem;line-height:1.35}
+ .pm-mlist li i{font-style:normal;color:var(--soft)}
+ .pm-mlist li b{flex:none;font-variant-numeric:tabular-nums;padding:.15rem .45rem;border-radius:3px;border:1px solid var(--ink);font-size:.85rem}
+ .pm-mlist li.pos b{background:var(--ink);color:var(--bg)}
+ .pm-mlist li.ns{color:var(--soft)}.pm-mlist li.ns b{border-color:var(--line);color:var(--soft);font-weight:500}
+ .pm-mn{font-size:.8rem;color:var(--soft);margin:.7rem 0 0;line-height:1.5}
+}
+#pm-svg .node .t{font-size:0.8125rem}#pm-svg .node .s{font-size:0.6875rem}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
