@@ -912,15 +912,15 @@ body[data-page=expertise] p,body[data-page=expertise] li{text-align:left}
 /* Contact: one large email link, then four equal tiles */
 .contact-head .wrap{display:block}
 .contact-head h1{margin-bottom:clamp(22px,3vw,40px)}
-.cmail{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,2.4vw,30px) 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
-.cm-addr{font:650 clamp(1.625rem,4.2vw,3.5rem)/1.1 var(--serif);overflow-wrap:anywhere}
-.cm-go{font-size:clamp(1.375rem,2.6vw,2.125rem);transition:transform .25s}
+.cmail{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.cm-addr{font:500 clamp(1.0625rem,1.5vw,1.25rem)/1.3 var(--sans);letter-spacing:0;overflow-wrap:anywhere}
+.cm-go{font-size:1.125rem;transition:transform .25s}
 .cmail:hover .cm-addr{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .cmail:hover .cm-go{transform:translateX(6px)}
 .ctiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(20px,2.6vw,32px);border-top:1px solid var(--line)}
-.ctile{position:relative;display:flex;flex-direction:column;gap:8px;min-height:150px;padding:20px 22px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
+.ctile{position:relative;display:flex;flex-direction:column;gap:6px;min-height:120px;padding:18px 20px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .2s,color .2s}
 .ctile:first-child{border-left:1px solid var(--line)}
-.ctile b{font:650 clamp(1.375rem,1.9vw,1.6875rem)/1.15 var(--serif)}
+.ctile b{font:600 1.125rem/1.25 var(--sans)}
 .ctile span{color:var(--soft);font-size:0.9375rem;line-height:1.5}
 .ctile i{position:absolute;right:20px;bottom:18px;font-style:normal;font-size:1.125rem}
 .ctile:hover,.ctile:focus-visible{background:var(--ink);color:var(--bg)}
@@ -988,7 +988,7 @@ body[data-page=expertise] p,body[data-page=expertise] li{text-align:left}
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6}
-h1,h2,h3,h4,.sub-h,.lede,.pc h3,.art b,.pcard b,.xcard b,.tmodel b,.cited .j,.ctile b,.cm-addr{font-family:var(--sans);font-weight:650;letter-spacing:-.02em}
+h1,h2,h3,h4,.sub-h,.lede,.pc h3,.art b,.pcard b,.xcard b,.tmodel b,.cited .j{font-family:var(--sans);font-weight:650;letter-spacing:-.02em}
 h1{font-size:clamp(2.1rem,5.2vw,4rem);line-height:1.05;letter-spacing:-.035em}
 .hero h1{font-size:clamp(2.6rem,7vw,5.6rem)}
 .lede,.cred,.role{font-weight:500;letter-spacing:-.01em}
