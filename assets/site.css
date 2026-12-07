@@ -1098,6 +1098,11 @@ body:has(.tdlg[open]){overflow:hidden}
 .tdb details.cracc>summary span{color:var(--soft);font-size:0.9062rem}
 .tdb details.cracc>.in{padding:4px 0 20px}
 .tdb details.cracc>summary::after{background:none!important;width:auto;height:auto;transform:none!important}
+/* Contact: profile icons in place of names */
+.ctile .ci{width:40px;height:40px;display:block;margin-bottom:6px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ctile:hover .ci text,.ctile:focus-visible .ci text{fill:var(--ink)}
+.ctile .ci{color:var(--ink);width:44px;height:44px}.ctile:hover .ci,.ctile:focus-visible .ci{color:var(--bg)}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
