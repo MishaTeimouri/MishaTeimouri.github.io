@@ -1079,6 +1079,25 @@ body:has(.tdlg[open]){overflow:hidden}
 .tdb .gdl dt{color:var(--soft);font-size:0.875rem}
 .tdb .gdl dd{margin:0;line-height:1.55}
 @media (max-width:560px){.tdb .gdl{grid-template-columns:1fr;gap:2px}.tdb .gdl dd{margin-bottom:8px}}
+/* Home hero, a bit smaller on larger screens */
+@media (min-width:861px){
+ body .hero h1{font-size:clamp(2.4rem,5.2vw,4.6rem)!important;margin:10px 0 14px}
+ body .hero .cred{font-size:clamp(1.1875rem,1.6vw,1.5625rem)!important}
+ body .hero .role{font-size:clamp(1.0625rem,1.35vw,1.3125rem)!important}
+ body .hero .portrait{max-width:min(360px,44vh)}
+}
+/* My current research panel: intro, visual, expanding sections */
+.tdb .crd>.pintro{font-size:clamp(1rem,1.2vw,1.125rem)!important;color:var(--ink);margin:0 0 16px;max-width:70ch}
+.tdb details.cracc{border-top:1px solid var(--line)}
+.tdb details.cracc:last-child{border-bottom:1px solid var(--line)}
+.tdb details.cracc>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:14px 36px 14px 0;cursor:pointer;list-style:none;position:relative}
+.tdb details.cracc>summary::-webkit-details-marker{display:none}
+.tdb details.cracc>summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.375rem;line-height:1}
+.tdb details.cracc[open]>summary::after{content:"−"}
+.tdb details.cracc>summary b{font:600 1.0625rem/1.3 var(--sans)}
+.tdb details.cracc>summary span{color:var(--soft);font-size:0.9062rem}
+.tdb details.cracc>.in{padding:4px 0 20px}
+.tdb details.cracc>summary::after{background:none!important;width:auto;height:auto;transform:none!important}
 
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
