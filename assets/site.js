@@ -100,7 +100,7 @@ const ACC={
 };
 const TALKS={'Whose child is it? Context, nuance and children’s online risk in Malaysia and Iran':{acc:'Talk · summary online',sum:'../talks/whose-child-is-it/',sumL:'Read the talk summary'},'CySerenity: from behaviour to machine, detecting children’s cyber-aggression earlier':{acc:'Online presentation',sum:'../research/#current',sumL:'About CySerenity'}};
 const accFor=p=>ACC[p.d]||TALKS[p.t]||(p.k==='b'?{acc:'Print book'}:p.k==='c'?{acc:'Conference presentation'}:{acc:'No online copy linked',req:1});
-const EMAIL='misha.teimoury@gmail.com';
+const EMAIL='misha_teimouri@outlook.com';
 const ROLES=[['PhD, UPM',2011,2015.6],['RUGS grant',2012.7,2015.25],['Lecturing, Tehran',2016.7,2022.5],['CySerenity research',2023,2026.95]];
 const JOURNALS=['Scientific Reports','Frontiers in Psychology','Child Indicators Research','Journal of Child and Family Studies','International Journal of Bullying Prevention','Cyberpsychology, Behavior, and Social Networking','Sexuality & Culture','Heliyon','Discover Public Health','Discover Psychology','The Open Psychology Journal','International Journal of Evaluation and Research in Education'];
 const count=k=>P.filter(p=>p.k===k).length;
