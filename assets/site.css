@@ -1104,6 +1104,15 @@ body:has(.tdlg[open]){overflow:hidden}
 .ctile:hover .ci text,.ctile:focus-visible .ci text{fill:var(--ink)}
 .ctile .ci{color:var(--ink);width:44px;height:44px}.ctile:hover .ci,.ctile:focus-visible .ci{color:var(--bg)}
 
+/* contact: three icon tiles */
+body .ctiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+body .ctile{min-height:0;padding:16px 18px;justify-content:center;border-left:0}
+body .ctile:first-child{border-left:1px solid var(--line)}
+body .ctile .ci{margin-bottom:0}
+body .ctile span{font-size:0.875rem}
+body .ctile i{top:14px;bottom:auto;right:14px}
+@media (max-width:560px){body .ctile{padding:14px 12px}body .ctile .ci{width:36px;height:36px}body .ctile span{font-size:0.7188rem;line-height:1.3;margin-top:4px}body .ctile i{font-size:0.9375rem;right:10px;top:10px}}
+
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6}
