@@ -1113,6 +1113,22 @@ body .ctile span{font-size:0.875rem}
 body .ctile i{top:14px;bottom:auto;right:14px}
 @media (max-width:560px){body .ctile{padding:14px 12px}body .ctile .ci{width:36px;height:36px}body .ctile span{font-size:0.7188rem;line-height:1.3;margin-top:4px}body .ctile i{font-size:0.9375rem;right:10px;top:10px}}
 
+/* Approach: full-width justified paragraphs */
+#r-approach .tdb p{max-width:none;text-align:justify;hyphens:none}
+/* Research question: slow fade in */
+@keyframes rqfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rq p{animation:rqfade 2.6s ease-out .3s both}
+.rq footer{animation:rqfade 1.6s ease-out 2.4s both}
+@media (prefers-reduced-motion:reduce){.rq p,.rq footer{animation:none}}
+
+/* Approach: full-width justified paragraphs */
+#r-approach .tdb p{max-width:none;text-align:justify;hyphens:none}
+/* Research question: slow fade in */
+@keyframes rqfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rq p{animation:rqfade 2.6s ease-out .3s both}
+.rq footer{animation:rqfade 1.6s ease-out 2.4s both}
+@media (prefers-reduced-motion:reduce){.rq p,.rq footer{animation:none}}
+
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6}
