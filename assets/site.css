@@ -1129,6 +1129,9 @@ body .ctile i{top:14px;bottom:auto;right:14px}
 .rq footer{animation:rqfade 1.6s ease-out 2.4s both}
 @media (prefers-reduced-motion:reduce){.rq p,.rq footer{animation:none}}
 
+/* Hero: small ", PhD" after the surname */
+body .hero h1 .phd{font:400 clamp(0.875rem,1.1vw,1.0625rem)/1 var(--sans);letter-spacing:.02em;color:var(--soft);margin-left:2px;white-space:nowrap}
+
 /* ---------- Brutalist Academic typography ---------- */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font-family:var(--sans);font-size:1rem;line-height:1.6}
